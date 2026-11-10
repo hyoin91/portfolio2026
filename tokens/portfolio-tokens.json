@@ -180,6 +180,10 @@
       }
     },
     "lineHeights": {
+      "none": {
+        "value": "100%",
+        "type": "lineHeights"
+      },
       "tight": {
         "value": "120%",
         "type": "lineHeights"
@@ -870,6 +874,16 @@
             "value": "{spacing.6}",
             "type": "spacing"
           }
+        }
+      },
+      "stat": {
+        "valueLineHeight": {
+          "value": "{lineHeights.none}",
+          "type": "lineHeights"
+        },
+        "labelGap": {
+          "value": "{spacing.1}",
+          "type": "spacing"
         }
       },
       "featureCard": {

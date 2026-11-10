@@ -197,6 +197,7 @@ export const lightTheme = {
     "48": "var(--font-sizes-48)"
   },
   "lineHeights": {
+    "none": "var(--line-heights-none)",
     "tight": "var(--line-heights-tight)",
     "base": "var(--line-heights-base)",
     "relaxed": "var(--line-heights-relaxed)"
@@ -381,6 +382,10 @@ export const lightTheme = {
         "radius": "var(--component-card-strong-radius)",
         "padding": "var(--component-card-strong-padding)"
       }
+    },
+    "stat": {
+      "valueLineHeight": "var(--component-stat-value-line-height)",
+      "labelGap": "var(--component-stat-label-gap)"
     },
     "featureCard": {
       "panelBackground": "var(--component-feature-card-panel-background)",
@@ -621,6 +626,7 @@ export const darkTheme = {
     "48": "var(--font-sizes-48)"
   },
   "lineHeights": {
+    "none": "var(--line-heights-none)",
     "tight": "var(--line-heights-tight)",
     "base": "var(--line-heights-base)",
     "relaxed": "var(--line-heights-relaxed)"
@@ -805,6 +811,10 @@ export const darkTheme = {
         "radius": "var(--component-card-strong-radius)",
         "padding": "var(--component-card-strong-padding)"
       }
+    },
+    "stat": {
+      "valueLineHeight": "var(--component-stat-value-line-height)",
+      "labelGap": "var(--component-stat-label-gap)"
     },
     "featureCard": {
       "panelBackground": "var(--component-feature-card-panel-background)",

@@ -98,6 +98,7 @@
   --font-sizes-32: 32px;
   --font-sizes-40: 40px;
   --font-sizes-48: 48px;
+  --line-heights-none: 100%;
   --line-heights-tight: 120%;
   --line-heights-base: 140%;
   --line-heights-relaxed: 160%;
@@ -270,6 +271,8 @@
   --component-card-strong-border: var(--color-border-default);
   --component-card-strong-radius: var(--border-radius-xl);
   --component-card-strong-padding: var(--spacing-6);
+  --component-stat-value-line-height: var(--line-heights-none);
+  --component-stat-label-gap: var(--spacing-1);
   --component-feature-card-panel-background: var(--color-surface-feature-panel);
   --component-feature-card-item-background: var(--color-surface-feature-card);
   --component-feature-card-item-background-dark: var(--color-surface-feature-card-dark);

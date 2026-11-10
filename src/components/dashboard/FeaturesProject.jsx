@@ -88,7 +88,12 @@ const FeaturesWrap = styled.div`
             flex:1;
              margin-top: 0; 
          }
-        > *:first-child { flex: 3; }
-        > *:last-child { flex: 7; }
+        > *:first-child { flex: 4; }
+        > *:last-child { flex: 6; }
+    }
+    ${media.maxMd}{
+         flex-direction: column;
+          > *:first-child,
+          > *:last-child { flex: none; }
     }
 `;

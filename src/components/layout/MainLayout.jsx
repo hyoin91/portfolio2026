@@ -28,7 +28,7 @@ const Wrapper = styled.div`
 
     min-height: 100vh;
     margin: 0 auto;
-   padding: var(--spacing-4) var(--spacing-6);
+   padding: var(--spacing-4) var(--spacing-6) var(--spacing-8);
    display: flex;
    flex-direction: column;
    ${media.maxLg}{

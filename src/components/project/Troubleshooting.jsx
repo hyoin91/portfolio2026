@@ -24,10 +24,10 @@ function Troubleshooting({ projectId }) {
             to={`/projects/${projectId}/troubleshooting/${item.id}`}
           >
             <Column $gap={1}>
-              <Text as="h3" size="text" weight="semibold">
+              <Text as="h3" size="body" weight="semibold">
                 {item.title}
               </Text>
-              <Text size="note" color="text-secondary">
+              <Text size="text" color="text-secondary">
                 {item.summary}
               </Text>
             </Column>

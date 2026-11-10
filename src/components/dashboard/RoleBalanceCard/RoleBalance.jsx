@@ -14,7 +14,6 @@ function RoleBalance(){
 
     return(
         <Wrapper $gap={1}>
-
              <RoleBar roles={roles} />
         </Wrapper>
     );

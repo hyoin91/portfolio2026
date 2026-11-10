@@ -81,12 +81,12 @@ const DashboardGrid = styled.div`
         (넘치면 행이 아니라 '열'이 새로 생겨서 레이아웃이 깨진다) */
   grid-template-rows: repeat(2, auto);
   grid-auto-flow: column;          /* 세로로 먼저 채움 */
-  gap: var(--spacing-4);
+  gap: var(--spacing-3);
   flex:1;
 
   ${media.maxLg} {
     grid-template-columns: 6.5fr 3.5fr;   /* 태블릿: 1열 Recently·Latest(7) / 2열 Profile·Skills(3) */
-    grid-template-rows:  repeat(3, auto);/* 카드 2행 + Side 1행 */
+    grid-template-rows:  repeat(3, auto);/* Side 1행(맨 위) + 카드 2행 */
     grid-auto-flow: column;
   }
 
@@ -106,7 +106,7 @@ const SideCol = styled(Column)`
 
   ${media.maxLg} {
     grid-column: 1 / -1;   /* 2열 아래에 가로로 꽉 차게 */
-    grid-row: 3;/* 카드 2행 아래 */
+    grid-row: 1;           /* 가장 중요한 카드라 맨 위로 */
   }
   ${media.maxSm}{
       grid-row: auto;        /* 1열에선 그냥 맨 아래로 */

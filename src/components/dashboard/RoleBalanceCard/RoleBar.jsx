@@ -10,7 +10,7 @@ function RoleBar({roles}){
             <Row>
                 {roles.map((role)=>(
                    <Bar
-                        $gap={2}
+                        $gap={1}
                         key={role.label}
                         $percent={role.percent} 
                     >

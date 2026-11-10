@@ -33,7 +33,6 @@ const Wrapper =  styled.section`
     display: flex ;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 1rem;
     ${media.maxMd}{
             margin-bottom: 1rem;
     }

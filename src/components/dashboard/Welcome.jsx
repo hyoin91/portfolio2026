@@ -6,9 +6,9 @@ import Text from "../ui/Text";
 function Welcome(){
 
     return(
-        <Text as="h1" size="display">
+         <WelcomeText forwardedAs="h1" size="display">
             Welcome to HYO's Dashboard
-        </Text>
+        </WelcomeText>
     );
 
 }
@@ -17,3 +17,6 @@ export default Welcome;
 
 
 //---------------------styled----------------//
+const WelcomeText=styled(Text)`
+    margin-bottom:var(--spacing-5);
+`;
