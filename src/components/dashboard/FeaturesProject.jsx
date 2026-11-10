@@ -10,7 +10,7 @@ import { getProject, ROLE_LABELS } from "../../data/projects";
 
 function FeaturesProject ({grow}){
 
-    const project = getProject("goodsobi"); //id
+    const project = getProject("ddoksobi"); //id
 
     if(!project) return null
 

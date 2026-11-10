@@ -2,7 +2,7 @@ import styled from "styled-components";
 import Text from "../ui/Text";
 import{ media } from "../../styles/media"
 import { Column, RowBetween } from "../layout/Layout";
-import profileSrc from "../../assets/images/profile.svg";
+import profileSrc from "../../assets/images/profile/profile-card.svg";
 
 function ProfileCard(){
 

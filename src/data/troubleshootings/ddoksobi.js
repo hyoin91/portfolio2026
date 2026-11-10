@@ -1,9 +1,9 @@
-/* 굿소비(goodsobi) 트러블슈팅.
+/* 똑소비(ddoksobi) 트러블슈팅.
    원문: 저장소 루트의 트러블슈팅.md
    한 건을 추가하려면 이 배열에 객체를 하나 더 넣으면 된다 — 배열 순서가 곧 노출 순서.
    id는 번호가 아니라 말로 짓는다(URL이 되고, 순서가 바뀌어도 링크가 안 깨진다).
    date = 포트폴리오에 올린 날(YYYY-MM-DD) — 대시보드 Latest Updates 에 이 값으로 뜬다. */
-const goodsobi = [
+const ddoksobi = [
   {
     id: "effect-infinite-loop",
     date: "2026-11-06",
@@ -347,4 +347,4 @@ const goodsobi = [
   },
 ];
 
-export default goodsobi;
+export default ddoksobi;

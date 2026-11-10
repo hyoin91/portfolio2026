@@ -1,7 +1,11 @@
 /* 이미지는 문자열 경로가 아니라 import로 가져온다 — Vite가 해시 붙은 실제 경로로 바꿔준다 */
-import ddoksobi from "../assets/images/project/ddoksobi.svg";
-import ddoksobiLogo from "../assets/images/project/ddoksobi-logo.png";
-import sacLogo from "../assets/images/project/seoulartcenter_logo.svg";
+import ddoksobiIntroLeft from "../assets/images/projects/ddoksobi/intro/intro-left.jpg";
+import ddoksobiIntroRight from "../assets/images/projects/ddoksobi/intro/intro-right.jpg";
+import ddoksobiPriceGraph from "../assets/images/projects/ddoksobi/features/price-graph.jpg";
+import ddoksobiAlertSetting from "../assets/images/projects/ddoksobi/features/alert-setting.jpg";
+import ddoksobiWishlistFolder from "../assets/images/projects/ddoksobi/features/wishlist-folder.jpg";
+import ddoksobiLogo from "../assets/images/projects/ddoksobi/logo.png";
+import sacLogo from "../assets/images/projects/sac/logo.svg";
 import { getTroubleshootings } from "./troubleshootings/index.js";
 
 export const ROLE_LABELS={
@@ -11,8 +15,8 @@ export const ROLE_LABELS={
 }
 export const projects = [
   {
-    id: "goodsobi",
-    name: "굿소비",
+    id: "ddoksobi",
+    name: "똑소비",
     summary: "최저가 알림 서비스",
     roles: ["frontend", "publishing", "design"],
     /* 역할별 기여도(%) — 숫자로 저장하고 화면에서 "%"를 붙인다.
@@ -26,17 +30,13 @@ export const projects = [
     overviewNote:
       "앱이 웹을 WebView로 띄우는 하이브리드 구조의 2인 프로젝트로, 웹의 디자인부터 프론트엔드 개발까지 맡았습니다.",
     stack: ["React", "styled-components", "Vite", "Design Tokens"],
-    /* 개요에 나란히 놓이는 모바일 화면(세로 캡처 원본 그대로, 3장 권장).
-       caption = 화면 아래 짧은 이름. 비어 있으면 개요가 글만 나온다 */
     /* 개요 오른쪽 QR. null이면 «QR 준비 중» 자리만 잡고, 키가 아예 없으면 안 나온다.
-       준비되면 이미지를 import해서 qr: ddoksobiQr 처럼 넣는다 */
+      준비되면 이미지를 import해서 qr: ddoksobiQr 처럼 넣는다 */
     qr: null,
     qrCaption: "모바일에서 열기",
-    screens: [
-      { src: ddoksobi, caption: "메인", alt: "굿소비 메인 화면" },               // 임시 — 실제 캡처로 교체
-      { src: ddoksobi, caption: "가격 그래프", alt: "굿소비 상품 상세 가격 그래프 화면" }, // 임시
-      { src: ddoksobi, caption: "찜 폴더", alt: "굿소비 찜 폴더 정리 화면" },        // 임시
-    ],
+    /* 개요 이미지 — 한 장을 좌우로 나눈 그림이라 순서대로 틈 없이 붙인다.
+     없으면 개요가 글만 나온다 */
+    introImages: [ddoksobiIntroLeft, ddoksobiIntroRight],
     /* 목록(Latest Updates·Recently Project) 앞에 붙는 작은 로고. 없으면 색 네모 */
     logo: ddoksobiLogo,
     /* title = 대시보드·상세 공통 제목
@@ -48,6 +48,7 @@ export const projects = [
         summary: "상품마다 할인율·재입고·최저가 알림을 켜고 끈다",
         points: ["5% 단위 슬라이더로 할인율 설정", "낙관적 업데이트로 누르는 즉시 반영"],
         icon: "alert",
+        image: ddoksobiAlertSetting,
         date: "2026-10-19",
       },
       {
@@ -55,6 +56,7 @@ export const projects = [
         summary: "찜한 상품을 폴더로 묶고 끌어서 정리한다",
         points: ["놓일 위치를 미리 표시", "삭제는 5초 뒤 서버에 반영 — 그 사이 되돌리기(Undo)"],
         icon: "organize",
+        image: ddoksobiWishlistFolder,
         date: "2026-10-19",
       },
       {
@@ -62,6 +64,7 @@ export const projects = [
         summary: "1·2·3개월 가격 흐름과 최고·평균·최저가를 본다",
         points: ["빈 날짜를 채워 실제 흐름대로 표시", "작은 변동이 과장되지 않게 세로축 보정"],
         icon: "chart",
+        image: ddoksobiPriceGraph,
         date: "2026-10-19",
       },
       {

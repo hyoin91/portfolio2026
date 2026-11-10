@@ -4,7 +4,7 @@ import Avatar from "../ui/Avatar";
 import Nav from "./Nav";
 import ThemeToggle from "../ui/ThemeToggle"
 import {media} from"../../styles/media"
-import logoSrc from "../../assets/icons/logo.svg"
+import logoSrc from "../../assets/images/brand/logo.svg"
 
 function Header(){
 

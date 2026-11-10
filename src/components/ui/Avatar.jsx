@@ -1,5 +1,5 @@
 import styled from "styled-components";
-import avatarSrc from "../../assets/images/avatar.svg"
+import avatarSrc from "../../assets/images/profile/avatar.svg"
 
 
 function Avatar({ src = avatarSrc, alt = "profile" }) {

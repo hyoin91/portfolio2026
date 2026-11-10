@@ -54,24 +54,35 @@ function ProjectDetail() {
 
       <Section title="개요">
         <OverviewBody $gap={5}>
-          <OverviewTop $gap={6}>
-            {/* 화면이 없는 프로젝트는 글만 나온다 */}
-            {project.screens?.length > 0 && (
-              <Screens>
-                {project.screens.map((screen) => (
-                  /* 캡션은 화면마다 다르므로 key로 쓴다 (src는 임시 이미지가 같아서 겹친다) */
-                  <Screen key={screen.caption}>
-                    <ScreenImg src={screen.src} alt={screen.alt ?? screen.caption} />
-                    <Text as="figcaption" size="caption" color="text-tertiary">
-                      {screen.caption}
-                    </Text>
-                  </Screen>
-                ))}
-              </Screens>
-            )}
 
+          <Column $gap={3}>
+            <Text size="text">{project.description}</Text>
+            {/* 상세에서만 보이는 보충 설명 — 메인 카드는 description 한 줄만 쓴다 */}
+            {project.overviewNote && (
+              <Text size="note" color="text-secondary">{project.overviewNote}</Text>
+            )}
+            <Wrap $gap={2}>
+              {project.stack.map((tech) => (
+                <Badge key={tech}>{tech}</Badge>
+              ))}
+            </Wrap>
+          </Column>
+                    <OverviewTop $gap={6}>
             {/* qr 키가 있는 프로젝트만. 값이 null이면 자리만 잡아 둔다 */}
-            {project.qr !== undefined && (
+         
+             {project.introImages?.length > 0 && (
+              <Intro>
+                {project.introImages.map((src, index) => (
+              /* 한 장을 쪼갠 그림이라 설명은 첫 조각에만. 나머지는 alt=""로 스크린리더가 건너뛴다 */  
+                  <IntroImg 
+                    key={src}
+                    src={src} 
+                    alt={index === 0 ? `${project.name} 소개 이미지` : ""} 
+                    />
+                ))}
+              </Intro>
+            )}
+               {project.qr !== undefined && (
               <QrBox $gap={2}>
                 {project.qr ? (
                   <QrImg src={project.qr} alt={`${project.name} QR 코드`} />
@@ -86,18 +97,6 @@ function ProjectDetail() {
               </QrBox>
             )}
           </OverviewTop>
-          <Column $gap={3}>
-            <Text size="text">{project.description}</Text>
-            {/* 상세에서만 보이는 보충 설명 — 메인 카드는 description 한 줄만 쓴다 */}
-            {project.overviewNote && (
-              <Text size="note" color="text-secondary">{project.overviewNote}</Text>
-            )}
-            <Wrap $gap={2}>
-              {project.stack.map((tech) => (
-                <Badge key={tech}>{tech}</Badge>
-              ))}
-            </Wrap>
-          </Column>
         </OverviewBody>
       </Section>
 
@@ -105,14 +104,22 @@ function ProjectDetail() {
         <Section id="key-features" title="주요 기능">
           <FeatureGrid>
             {features.map((feature) => (
-              <FeatureCard key={feature.title} $gap={2}>
+              <FeatureCard key={feature.title} $gap={4}>
+                {feature.image && (
+                   <FeatureImg 
+                    src={feature.image} 
+                    alt={`${feature.title} 화면`} 
+                    />
+                )}
+                  <FeatureText $gap={2}>
+               
                 <Column $gap={1}>
-                  <Text as="h3" size="text" weight="semibold">
+                  <Text as="h3" size="body" weight="semibold">
                     {feature.title}
                   </Text>
                   {/* «뭔지» 한 줄 — 대부분은 여기까지만 읽는다 */}
                   {feature.summary && (
-                    <Text size="note" color="text-secondary">{feature.summary}</Text>
+                    <Text size="text" color="text-secondary">{feature.summary}</Text>
                   )}
                 </Column>
                 {/* «어떻게» — 궁금한 사람만 보는 짧은 구현 포인트 */}
@@ -120,11 +127,12 @@ function ProjectDetail() {
                   <Points>
                     {feature.points.map((point) => (
                       <li key={point}>
-                        <Text size="caption" color="text-tertiary">{point}</Text>
+                        <Text size="note" color="text-tertiary">{point}</Text>
                       </li>
                     ))}
                   </Points>
                 )}
+                </FeatureText>
               </FeatureCard>
             ))}
           </FeatureGrid>
@@ -148,6 +156,7 @@ const Page = styled(Column)`
 
 const TitleRow = styled(Row)`
       align-items: baseline;
+      margin-top:1rem;
 `;
 
 const TitleLogo = styled.img`
@@ -198,40 +207,52 @@ const QrPlaceholder = styled.div`
   border: 1px dashed var(--color-border-default);
   background: var(--color-surface-secondary);
 `;
-
-/* 모바일 화면 나란히. 좁은 화면에서는 줄바꿈 대신 가로로 밀어서 본다 */
-const Screens = styled.div`
+/* 좌우로 쪼갠 그림을 틈 없이 붙인다.
+   모서리·테두리는 이미지가 아니라 바깥 상자에 줘야 이음새에 선이 안 생긴다 */
+const Intro = styled.div`
   flex: 1;
-  min-width: 0;   /* 이게 없으면 flex 자식이 내용만큼 버텨서 가로 스크롤이 안 생기고 QR을 밀어낸다 */
+  min-width: 0;
+  max-width: 480px;
   display: flex;
-  gap: var(--spacing-4);
-  overflow-x: auto;
-  scroll-snap-type: x mandatory;
-  padding-bottom: var(--spacing-2);   /* 그림자·스크롤바가 잘리지 않게 */
+  gap:7px;
+
+  overflow: hidden;   /* 안쪽 이미지의 각진 모서리를 둥근 테두리에 맞춰 잘라낸다 */
 `;
 
-const Screen = styled.figure`
-  flex: 0 0 180px;
-  display: flex;
-  flex-direction: column;
+const IntroImg = styled.img`
+  display: block;   /* img 아래에 생기는 글자 기준선 틈 제거 */
+  min-width: 0;
+  border-radius: var(--border-radius-md);
+ // border: 1px solid var(--color-border-default);
+`;
+
+/* 이미지(왼쪽) + 글(오른쪽), 세로 가운데 정렬 */
+const FeatureCard = styled(Row)`
   align-items: center;
-  gap: var(--spacing-2);
-  margin: 0;
-  scroll-snap-align: start;
+  background: var(--color-surface-primary);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--border-radius-md);
+  padding: var(--spacing-4);
+`;
+/* 세로로 긴 홍보 이미지에서 가운데 UI만 잘라 보여준다.
+   위쪽 홍보 문구는 카드 제목과 겹치므로 잘려도 된다 (<img>판 background-size: cover) */
+const FeatureImg = styled.img`
+  display: block;
+  flex: 0 0 45%;   /* 카드 폭의 45% 고정 — 글이 길어도 이미지가 줄어들지 않게 */
+  width: 45%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  object-position: center 75%;   /* 정사각형일 때 세 이미지의 강조 UI가 모두 들어오는 위치 */
+  border-radius: var(--border-radius-sm);
+  border: 1px solid var(--color-border-default);
 `;
 
-/* 기기 프레임 없이 둥근 모서리 + 얇은 테두리 + 옅은 그림자만.
-   세로 캡처(약 9:19.5)를 잘라내지 않고 비율을 고정한다 */
-const ScreenImg = styled.img`
-  width: 100%;
-  aspect-ratio: 9 / 19.5;
-  object-fit: cover;
-  object-position: top;
-  border-radius: var(--border-radius-lg);
-  border: 1px solid var(--color-border-default);
-  box-shadow: var(--box-shadow-card);
-  background: var(--color-surface-secondary);
+/* 이미지 옆의 남은 폭을 전부 쓰고, 긴 글이 카드 밖으로 밀려나지 않게 */
+const FeatureText = styled(Column)`
+  flex: 1;
+  min-width: 0;
 `;
+
 
 const FeatureGrid = styled.div`
   display: grid;
@@ -241,13 +262,6 @@ const FeatureGrid = styled.div`
   ${media.maxSm} {
     grid-template-columns: 1fr;
   }
-`;
-
-const FeatureCard = styled(Column)`
-  background: var(--color-surface-primary);
-  border: 1px solid var(--color-border-default);
-  border-radius: var(--border-radius-md);
-  padding: var(--spacing-4);
 `;
 
 /* 구현 포인트 — 점(·)으로 시작하는 짧은 목록 */
