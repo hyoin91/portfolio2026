@@ -7,6 +7,8 @@ import Section from "../../components/common/Section";
 import { Column, Row, Wrap } from "../../components/layout/Layout";
 
 import Troubleshooting from "../../components/project/Troubleshooting";
+import WorkProcess from "../../components/project/WorkProcess";
+import DesignPreview from "../../components/project/DesignPreview";
 
 import { getProject, ROLE_LABELS } from "../../data/projects";
 import { media } from "../../styles/media";
@@ -55,11 +57,11 @@ function ProjectDetail() {
       <Section title="개요">
         <OverviewBody $gap={5}>
 
-          <Column $gap={3}>
-            <Text size="text">{project.description}</Text>
+          <Column $gap={2}>
+            <Text size="body">{project.description}</Text>
             {/* 상세에서만 보이는 보충 설명 — 메인 카드는 description 한 줄만 쓴다 */}
             {project.overviewNote && (
-              <Text size="note" color="text-secondary">{project.overviewNote}</Text>
+              <Text size="text" color="text-secondary">{project.overviewNote}</Text>
             )}
             <Wrap $gap={2}>
               {project.stack.map((tech) => (
@@ -97,6 +99,9 @@ function ProjectDetail() {
               </QrBox>
             )}
           </OverviewTop>
+
+          {/* 디자인·퍼블리싱 프로젝트는 intro 이미지 대신 최종 시안(PC·모바일)이 개요를 채운다 */}
+          <DesignPreview design={project.finalDesign} />
         </OverviewBody>
       </Section>
 
@@ -139,6 +144,9 @@ function ProjectDetail() {
         </Section>
       )}
 
+
+      {/* 디자인·퍼블리싱 프로젝트만 — 데이터가 없으면 아무것도 안 그린다 */}
+      <WorkProcess steps={project.process} />
 
       <Troubleshooting projectId={project.id} />
     </Page>

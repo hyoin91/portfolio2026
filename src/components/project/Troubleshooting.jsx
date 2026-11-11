@@ -1,13 +1,18 @@
 import styled from "styled-components";
 import { Link } from "react-router-dom";
-import { ArrowUpRight } from "lucide-react";
+import { ChevronRight } from "lucide-react";
 
 import Text from "../ui/Text";
 import Icon from "../ui/Icon";
+import Badge from "../ui/Badge";
 import Section from "../common/Section";
 import { Column, Row } from "../layout/Layout";
 import { getTroubleshootings } from "../../data/troubleshootings";
 import { media } from "../../styles/media";
+
+/* 영역 태그 색 — 역할 배지(Front/Publishing/Design)의 옅은 배경 3가지를 순서대로 돌려 쓴다.
+   4번째 항목은 다시 첫 번째 색 (index % 3) */
+const AREA_VARIANTS = ["frontend", "publishing", "design"];
 
 /* 본문이 길어서 한 건이 곧 한 페이지다. 여기서는 고를 수 있을 만큼만 보여준다 */
 function Troubleshooting({ projectId }) {
@@ -18,7 +23,7 @@ function Troubleshooting({ projectId }) {
   return (
     <Section title="트러블슈팅">
       <Column $gap={2}>
-        {items.map((item) => (
+        {items.map((item, index) => (
           <ItemLink
             key={item.id}
             to={`/projects/${projectId}/troubleshooting/${item.id}`}
@@ -33,8 +38,10 @@ function Troubleshooting({ projectId }) {
             </Column>
 
             <Meta $gap={2}>
-              <Area size="caption">{item.area}</Area>
-              <Icon component={ArrowUpRight} size="md" color="text-secondary" />
+              <Badge variant={AREA_VARIANTS[index % AREA_VARIANTS.length]}>
+                {item.area}
+              </Badge>
+              <Icon component={ChevronRight} size="md"  strokeWidth={1.5} color="text-secondary" />
             </Meta>
           </ItemLink>
         ))}
@@ -73,12 +80,4 @@ const Meta = styled(Row)`
       display: none;
     }
   }
-`;
-
-const Area = styled(Text)`
-  color: var(--component-chip-accent-text);
-  background: var(--component-chip-accent-background);
-  border-radius: var(--component-chip-accent-radius);
-  padding: var(--spacing-1) var(--spacing-3);
-  white-space: nowrap;
 `;

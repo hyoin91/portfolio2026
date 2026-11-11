@@ -6,6 +6,13 @@ import ddoksobiAlertSetting from "../assets/images/projects/ddoksobi/features/al
 import ddoksobiWishlistFolder from "../assets/images/projects/ddoksobi/features/wishlist-folder.jpg";
 import ddoksobiLogo from "../assets/images/projects/ddoksobi/logo.png";
 import sacLogo from "../assets/images/projects/sac/logo.svg";
+import sacWireframeA from "../assets/images/projects/sac/wireframes/wireframe-a.png";
+import sacWireframeB from "../assets/images/projects/sac/wireframes/wireframe-b.png";
+import sacWireframeC from "../assets/images/projects/sac/wireframes/wireframe-c.png";
+import sacDesignA from "../assets/images/projects/sac/designs/design-a.jpg";
+import sacDesignB from "../assets/images/projects/sac/designs/design-b.png";
+import sacDesignFinal from "../assets/images/projects/sac/designs/design-final.jpg";
+import sacDesignFinalMobile from "../assets/images/projects/sac/designs/design-final-mobile.jpg";
 import { getTroubleshootings } from "./troubleshootings/index.js";
 
 export const ROLE_LABELS={
@@ -81,13 +88,60 @@ export const projects = [
     name: "예술의전당",
     logo: sacLogo,
     summary: "리뉴얼",
-    roles: ["publishing"],
-    contribution: { publishing: 100 },
+    roles: ["publishing","design"],
+    contribution: { publishing: 100 ,design:100},
     year: "2023",
     period: "2023",
-    description: "예술의전당 웹사이트 전면 리뉴얼 퍼블리싱을 담당했습니다.",
-    stack: ["HTML", "CSS", "jQuery"],
+    description: "예술의전당 웹사이트 전면 리뉴얼 디자인 및 퍼블리싱을 담당했습니다.",
+    overviewNote:"공연 예매 페이지 운영도 맡아, 요청이 올 때마다 공연 정보와 티켓 오픈·마감 시간, 발권 가능 여부를 반영했습니다.",
+    stack: ["HTML", "CSS", "jQuery","figma"],
     features: [],
+    /* 작업 과정 — 디자인·퍼블리싱 프로젝트용. 단계 순서대로 나온다.
+       images = 단계 아래 썸네일(클릭하면 원본이 새 탭으로 열림). 없으면 글만 나온다 */
+    process: [
+      {
+        title: "와이어프레임",
+        summary: "메인 페이지의 레이아웃만 잡은 와이어프레임을 여러 안으로 제안했습니다.",
+        points: [
+          "공연 일정 달력·공연 포스터 목록·소식·SNS 영역의 배치를 안마다 다르게 구성",
+          "제안한 레이아웃을 바탕으로 디자인 시안 작업으로 이어감",
+        ],
+        images: [
+          { src: sacWireframeA, caption: "A안" },
+          { src: sacWireframeB, caption: "B안" },
+          { src: sacWireframeC, caption: "C안" },
+        ],
+      },
+      {
+        title: "디자인 시안",
+        summary: "와이어프레임을 바탕으로 디자인 시안을 제안했고, 기관 측 의견을 반영하는 과정에서 레이아웃이 크게 바뀐 최종 시안을 완성했습니다.",
+        points: [
+          "기관 측 의견을 반영해 초기 와이어프레임과 다른 구성으로 메인을 다시 설계",
+          "기관 대표색인 레드를 제목·탭·푸터의 포인트 컬러로 사용",
+          "공연 포스터가 먼저 눈에 들어오도록 카드형 목록으로 구성",
+        ],
+        images: [
+          { src: sacDesignA, caption: "시안 A" },
+          { src: sacDesignB, caption: "시안 B" },
+          { src: sacDesignFinal, caption: "최종 시안" },
+        ],
+      },
+      {
+        title: "퍼블리싱",
+        summary: "확정된 시안을 직접 퍼블리싱했습니다.",
+        points: [
+          "하나의 마크업으로 PC·모바일을 모두 대응하는 반응형으로 구현",
+          "직접 디자인한 시안이라 여백·정렬 의도를 그대로 화면에 옮김",
+        ],
+      },
+    ],
+    /* 개요에 들어가는 최종 시안 — PC·모바일을 나란히, 세로로 긴 페이지라 각각 상자 안에서 스크롤한다.
+       mobile이 없으면 PC만 꽉 차게 나온다 */
+    finalDesign: {
+      pc: { src: sacDesignFinal, alt: "예술의전당 메인 페이지 최종 디자인 시안 (PC)" },
+      mobile: { src: sacDesignFinalMobile, alt: "예술의전당 메인 페이지 최종 디자인 시안 (모바일)" },
+      note: "* 제작 당시 시안 기준이며, 현재 사이트는 이후 운영 과정에서 일부 변경되었습니다.",
+    },
   },
   {
     id: "museum",
@@ -105,8 +159,8 @@ export const projects = [
     id: "ice",
     name: "인천시교육청",
     summary: "리뉴얼",
-    roles: ["publishing"],
-    contribution: { publishing: 100 },
+    roles: ["publishing", "design"],
+    contribution: { publishing: 100, design: 100 },
     year: "2023",
     period: "2023",
     description: "인천시교육청 웹사이트 리뉴얼 퍼블리싱을 담당했습니다.",
