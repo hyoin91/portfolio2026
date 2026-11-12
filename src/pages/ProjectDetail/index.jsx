@@ -7,7 +7,7 @@ import Section from "../../components/common/Section";
 import { Column, Row, Wrap } from "../../components/layout/Layout";
 
 import Troubleshooting from "../../components/project/Troubleshooting";
-import WorkProcess from "../../components/project/WorkProcess";
+import Capabilities from "../../components/project/Capabilities";
 import DesignPreview from "../../components/project/DesignPreview";
 
 import { getProject, ROLE_LABELS } from "../../data/projects";
@@ -58,7 +58,7 @@ function ProjectDetail() {
         <OverviewBody $gap={5}>
 
           <Column $gap={2}>
-            <Text size="body">{project.description}</Text>
+            <Text size="body"  >{project.description}</Text>
             {/* 상세에서만 보이는 보충 설명 — 메인 카드는 description 한 줄만 쓴다 */}
             {project.overviewNote && (
               <Text size="text" color="text-secondary">{project.overviewNote}</Text>
@@ -146,7 +146,7 @@ function ProjectDetail() {
 
 
       {/* 디자인·퍼블리싱 프로젝트만 — 데이터가 없으면 아무것도 안 그린다 */}
-      <WorkProcess steps={project.process} />
+      <Capabilities items={project.capabilities} />
 
       <Troubleshooting projectId={project.id} />
     </Page>
