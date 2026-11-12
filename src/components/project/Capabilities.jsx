@@ -41,10 +41,12 @@ function Capabilities({ items }) {
                         {group.images.map((image) => (
                           <Thumb key={image.caption}>
                             <ThumbLink href={image.src} target="_blank" rel="noreferrer">
+                              {/* crop: false인 묶음(인증서 등)은 잘라내지 않고 전체를 보여준다 */}
                               <ThumbImg
                                 src={image.src}
                                 alt={`${group.label} ${image.caption}`}
                                 loading="lazy"
+                                $crop={group.crop !== false}
                               />
                             </ThumbLink>
                             <Text as="figcaption" size="caption" color="text-tertiary">
@@ -130,11 +132,16 @@ const ThumbLink = styled.a`
   }
 `;
 
-/* 세로로 긴 페이지 전체 중 윗부분(헤더~첫 화면)만 보여준다 */
+/* 기본: 세로로 긴 페이지 전체 중 윗부분(헤더~첫 화면)만 3:4로 잘라 보여준다.
+   $crop이 false면 원본 비율 그대로 전체를 보여준다 (인증서처럼 아래까지 봐야 하는 이미지) */
 const ThumbImg = styled.img`
   display: block;
   width: 100%;
-  aspect-ratio: 3 / 4;
-  object-fit: cover;
-  object-position: top;
+  ${({ $crop }) =>
+    $crop &&
+    `
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+    object-position: top;
+  `}
 `;

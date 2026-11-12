@@ -13,6 +13,10 @@ import sacDesignA from "../assets/images/projects/sac/designs/design-a.jpg";
 import sacDesignB from "../assets/images/projects/sac/designs/design-b.png";
 import sacDesignFinal from "../assets/images/projects/sac/designs/design-final.jpg";
 import sacDesignFinalMobile from "../assets/images/projects/sac/designs/design-final-mobile.jpg";
+import nmfLogo from "../assets/images/projects/nmf/logo.svg";
+import nmfDesignFinal from "../assets/images/projects/nmf/designs/design-final.jpg";
+import nmfDesignFinalMobile from "../assets/images/projects/nmf/designs/design-final-mobile.jpg";
+import nmfWaCertificate from "../assets/images/projects/nmf/wa-certificate.jpg";
 import { getTroubleshootings } from "./troubleshootings/index.js";
 
 export const ROLE_LABELS={
@@ -84,6 +88,55 @@ export const projects = [
     ],
   },
   {
+    id: "museum",
+    name: "박물관문화재단",
+    logo:nmfLogo,
+    summary: "리뉴얼/웹접근성",
+    roles: ["publishing","design"],
+    contribution: { publishing: 100, design: 50 },
+    year: "2025",
+    period: "2025",
+    description: "국립박물관문화재단 홈페이지 리뉴얼에서 디자인과 퍼블리싱을 맡아, 웹접근성 품질인증(WA 인증마크)을 획득했습니다.",
+    overviewNote: "인증 심사 기준에 맞춰 마크업을 구성해 2025년 8월 정보통신접근성 품질인증을 받았습니다.",
+    stack: ["HTML", "CSS" , "jQuery","figma"],
+    features: [],
+    capabilities: [
+      {
+        area: "웹접근성",
+        badge: "default",
+        title: "WA 웹접근성 품질인증 획득",
+        detail: "인증 심사 기준에 맞춘 마크업 구성 · 한국웹접근성인증평가원 제2025-1079호 (2025.08)",
+        imageGroups: [
+          {
+            label: "인증서",
+            /* 인증서는 아래쪽 발급기관·직인까지 보여야 해서 잘라내지 않는다 */
+            crop: false,
+            images: [{ src: nmfWaCertificate, caption: "정보통신접근성 품질인증서" }],
+          },
+        ],
+      },
+      {
+        area: "퍼블리싱",
+        badge: "publishing",
+        title: "반응형 웹 구현",
+        detail: "HTML, CSS, jQuery 기반 PC·모바일 대응",
+      },
+      {
+        area: "디자인",
+        badge: "design",
+        title: "메인 페이지 디자인 참여",
+        detail: "메인 페이지 디자인 시안 제작, 기관 피드백 반영",
+      },
+    ],
+    /* 개요에 들어가는 최종 시안 — PC·모바일을 나란히, 세로로 긴 페이지라 각각 상자 안에서 스크롤한다.
+       mobile이 없으면 PC만 꽉 차게 나온다 */
+    finalDesign: {
+      pc: { src: nmfDesignFinal, alt: "박물관문화재단 메인 페이지 최종 디자인 시안 (PC)" },
+      mobile: { src: nmfDesignFinalMobile, alt: "박물관문화재단 메인 페이지 최종 디자인 시안 (모바일)" },
+      note: "* 제작 당시 시안 기준이며, 현재 사이트는 이후 운영 과정에서 일부 변경되었습니다.",
+    },
+  },
+  {
     id: "sac",
     name: "예술의전당",
     logo: sacLogo,
@@ -147,18 +200,7 @@ export const projects = [
       note: "* 제작 당시 시안 기준이며, 현재 사이트는 이후 운영 과정에서 일부 변경되었습니다.",
     },
   },
-  {
-    id: "museum",
-    name: "박물관문화재단",
-    summary: "리뉴얼/웹접근성",
-    roles: ["publishing"],
-    contribution: { publishing: 100 },
-    year: "2023",
-    period: "2023",
-    description: "웹접근성 인증 기준을 충족하도록 마크업을 재구성했습니다.",
-    stack: ["HTML", "CSS"],
-    features: [],
-  },
+  
   {
     id: "ice",
     name: "인천시교육청",
