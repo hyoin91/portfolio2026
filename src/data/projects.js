@@ -41,7 +41,7 @@ export const projects = [
     /* 역할별 기여도(%) — 숫자로 저장하고 화면에서 "%"를 붙인다.
        키는 roles와 같은 소문자 코드여야 ROLE_LABELS가 맞물린다 */
     contribution: { frontend: 100, publishing: 100, design: 100 },
-    year: "2025",
+    year: "2026",
     period: "2026.08 - 2026.11",
     description:
       "상품의 최저가 알림과 찜 관리를 제공하는 React 기반 소비 관리 서비스입니다.",
