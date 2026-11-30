@@ -3,6 +3,7 @@ import styled from "styled-components";
 
 import Text from "../../components/ui/Text";
 import Badge from "../../components/ui/Badge";
+import CertBadge from "../../components/ui/CertBadge";
 import Section from "../../components/common/Section";
 import { Column, Row, Wrap } from "../../components/layout/Layout";
 
@@ -30,7 +31,7 @@ function ProjectDetail() {
   const features = project.features ?? [];
 
   return (
-    <Page $gap={6}>
+    <Page $gap={8}>
       <Column $gap={2}>
         <TitleRow $gap={3}>
           {/* 로고가 없는 프로젝트는 제목만 나온다 */}
@@ -50,6 +51,8 @@ function ProjectDetail() {
               </Badge>
             );
           })}
+          {/* 인증 받은 프로젝트만 — 역할 배지 뒤에 테두리형 태그 */}
+          {project.certification && <CertBadge>{project.certification}</CertBadge>}
           <Period size="caption" color="text-tertiary">{project.period}</Period>
         </Wrap>
       </Column>
