@@ -17,6 +17,14 @@ import nmfLogo from "../assets/images/projects/nmf/logo.svg";
 import nmfDesignFinal from "../assets/images/projects/nmf/designs/design-final.jpg";
 import nmfDesignFinalMobile from "../assets/images/projects/nmf/designs/design-final-mobile.jpg";
 import nmfWaCertificate from "../assets/images/projects/nmf/wa-certificate.jpg";
+import iceDesignA from "../assets/images/projects/ice/designs/design-a.jpg";
+import iceDesignB from "../assets/images/projects/ice/designs/design-b.jpg";
+import iceDesignFinal from "../assets/images/projects/ice/designs/design-final.jpg";
+import iceDesignFinalMobile from "../assets/images/projects/ice/designs/design-final-mobile.jpg";
+import iceLogo from "../assets/images/projects/ice/logo.svg";
+import estimateLogo from "../assets/images/projects/incheon-estimate/logo.svg";
+import estimateDesignFinal from "../assets/images/projects/incheon-estimate/designs/design-final.jpg";
+import estimateDesignFinalMobile from "../assets/images/projects/incheon-estimate/designs/design-final-mobile.jpg";
 import { getTroubleshootings } from "./troubleshootings/index.js";
 
 export const ROLE_LABELS={
@@ -34,7 +42,7 @@ export const projects = [
        키는 roles와 같은 소문자 코드여야 ROLE_LABELS가 맞물린다 */
     contribution: { frontend: 100, publishing: 100, design: 100 },
     year: "2025",
-    period: "2025.03 - 2025.06",
+    period: "2026.08 - 2026.11",
     description:
       "상품의 최저가 알림과 찜 관리를 제공하는 React 기반 소비 관리 서비스입니다.",
     /* 상세 개요에만 덧붙는 문장 — description은 메인 Featured Project 카드와 같이 쓰므로 짧게 유지 */
@@ -92,11 +100,13 @@ export const projects = [
     name: "박물관문화재단",
     logo:nmfLogo,
     summary: "리뉴얼/웹접근성",
+    /* 인증 태그 — 역할(roles)과 별개. 있으면 카드·상세 상단에 CertBadge로 나온다 */
+    certification: "WA 인증",
     roles: ["publishing","design"],
     contribution: { publishing: 100, design: 50 },
     year: "2025",
-    period: "2025",
-    description: "국립박물관문화재단 홈페이지 리뉴얼에서 디자인과 퍼블리싱을 맡아, 웹접근성 품질인증(WA 인증마크)을 획득했습니다.",
+    period: "2024.12 - 2025.02",
+    description: "국립박물관문화재단 홈페이지 메인 리뉴얼에서 디자인과 퍼블리싱을 맡아, 웹접근성 품질인증(WA 인증마크)을 획득했습니다.",
     overviewNote: "인증 심사 기준에 맞춰 마크업을 구성해 2025년 8월 정보통신접근성 품질인증을 받았습니다.",
     stack: ["HTML", "CSS" , "jQuery","figma"],
     features: [],
@@ -144,7 +154,7 @@ export const projects = [
     roles: ["publishing","design"],
     contribution: { publishing: 100 ,design:100},
     year: "2023",
-    period: "2023",
+    period: "2023.08 - 2023.11",
     description: "예술의전당 웹사이트 리뉴얼 프로젝트로, 메인 페이지의 디자인 및 퍼블리싱과 공연 예매 페이지 운영 업무를 담당했습니다.",
     overviewNote:"",
     stack: ["HTML", "CSS", "jQuery","figma"],
@@ -200,18 +210,88 @@ export const projects = [
       note: "* 제작 당시 시안 기준이며, 현재 사이트는 이후 운영 과정에서 일부 변경되었습니다.",
     },
   },
-  
   {
     id: "ice",
-    name: "인천시교육청",
+    name: "인천시교육청 학교지원단",
+    logo: iceLogo,
     summary: "리뉴얼",
     roles: ["publishing", "design"],
     contribution: { publishing: 100, design: 100 },
     year: "2023",
-    period: "2023",
-    description: "인천시교육청 웹사이트 리뉴얼 퍼블리싱을 담당했습니다.",
+    period: "2023.09 - 2023.11",
+    description: "인천광역시교육청 학교지원단 홈페이지 리뉴얼에서 메인 페이지 디자인과 퍼블리싱을 담당했습니다.",
     stack: ["HTML", "CSS"],
     features: [],
+    capabilities: [
+      {
+        area: "디자인",
+        badge: "design",
+        title: "메인 페이지 리뉴얼 디자인",
+        detail: "디자인 시안 제안, 기관 피드백 반영",
+        imageGroups: [
+          {
+            label: "디자인 시안",
+            images: [
+              { src: iceDesignA, caption: "시안 A" },
+              { src: iceDesignB, caption: "시안 B" },
+              { src: iceDesignFinal, caption: "최종 시안" },
+            ],
+          },
+        ],
+      },
+      {
+        area: "퍼블리싱",
+        badge: "publishing",
+        title: "PC·모바일 대응 퍼블리싱",
+        detail: "확정된 디자인을 HTML, CSS로 구현",
+      },
+    ],
+    finalDesign: {
+      pc: { src: iceDesignFinal, alt: "인천광역시교육청 학교지원단 메인 페이지 최종 디자인 (PC)" },
+      mobile: { src: iceDesignFinalMobile, alt: "인천광역시교육청 학교지원단 메인 페이지 최종 디자인 (모바일)" },
+    },
+  },
+  {
+    /* 같은 시스템을 2021 구축 → 2023 유지보수·WA 갱신으로 두 번 맡음 — 프로젝트 하나로 묶는다 */
+    id: "incheon-estimate",
+    name: "인천시 추정분담금 시스템",
+    logo: estimateLogo,
+    summary: "구축/유지보수/웹접근성",
+    /* 2021 구축 때 인증 획득 → 2023 유지보수 때 갱신 */
+    certification: "WA 인증 · 갱신",
+    roles: ["publishing", "design"],
+    contribution: { publishing: 100, design: 50 },
+    year: "2023",
+    period: "2021 구축 · 2023 유지보수",
+    description:
+      "인천시 추정분담금 시스템을 2021년에 구축하며 웹접근성 품질인증(WA)을 받았고, 2023년 같은 시스템의 유지보수를 다시 맡아 인증을 갱신했습니다.",
+    stack: ["HTML", "CSS", "jQuery"],
+    features: [],
+    capabilities: [
+      {
+        area: "구축",
+        badge: "publishing",
+        title: "시스템 화면 디자인·퍼블리싱 (2021)",
+        detail: "추정분담금 시스템 화면 구축, WA 웹접근성 품질인증 획득",
+      },
+      {
+        area: "웹접근성",
+        badge: "default",
+        title: "WA 웹접근성 품질인증 갱신 (2023)",
+        detail: "2021년 받은 인증을 유지보수 단계에서 갱신 — 심사 기준에 맞춰 화면 점검·수정",
+      },
+      {
+        area: "실무 경험",
+        badge: "frontend",
+        title: "보안 환경 현장 작업",
+        detail: "보안 정책상 소스 반출이 제한돼 인천시청에서 직접 수정·반영",
+      },
+    ],
+    /* 임시 이미지 — ice 프로젝트 것을 복사해 둔 것. 같은 파일 이름으로 덮어쓰면 된다 */
+    finalDesign: {
+      pc: { src: estimateDesignFinal, alt: "인천시 추정분담금 시스템 화면 (PC)" },
+      mobile: { src: estimateDesignFinalMobile, alt: "인천시 추정분담금 시스템 화면 (모바일)" },
+    },
   },
 ];
 
