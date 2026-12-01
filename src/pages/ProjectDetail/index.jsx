@@ -11,7 +11,7 @@ import Troubleshooting from "../../components/project/Troubleshooting";
 import Capabilities from "../../components/project/Capabilities";
 import DesignPreview from "../../components/project/DesignPreview";
 
-import { getProject, ROLE_LABELS } from "../../data/projects";
+import { getProject, ROLE_LABELS, getCertLabel } from "../../data/projects";
 import { media } from "../../styles/media";
 
 function ProjectDetail() {
@@ -29,6 +29,7 @@ function ProjectDetail() {
 
   /* 예전에 추가된 프로젝트에는 새 필드가 없을 수 있으므로 전부 기본값을 깐다 */
   const features = project.features ?? [];
+  const certLabel = getCertLabel(project);
 
   return (
     <Page $gap={8}>
@@ -52,7 +53,7 @@ function ProjectDetail() {
             );
           })}
           {/* 인증 받은 프로젝트만 — 역할 배지 뒤에 테두리형 태그 */}
-          {project.certification && <CertBadge>{project.certification}</CertBadge>}
+          {certLabel && <CertBadge>{certLabel}</CertBadge>}
           <Period size="caption" color="text-tertiary">{project.period}</Period>
         </Wrap>
       </Column>

@@ -1,21 +1,71 @@
-import styled from "styled-components";
-
+import styled, { css } from "styled-components";
 import Text from "../ui/Text";
 import { Column } from "../layout/Layout";
 import { media } from "../../styles/media";
 
-/* 개요 안에 들어가는 시안 미리보기 — PC(왼쪽) + 모바일(오른쪽).
-   똑소비의 intro 이미지와 같은 자리를 디자인·퍼블리싱 프로젝트는 최종 시안이 채운다.
-   페이지 전체를 스크롤 없이 한눈에 — 두 이미지를 같은 높이로 맞추고 폭은 비율대로 따라오게 한다.
-   누르면 원본이 새 탭으로 열린다 */
+/* 개요 이미지 — 몇 장이든 finalDesign.images 배열로 받는다.
+   배치(wrap)와 이미지 크기(img)는 finalDesign.variant가 정한다. 안 적으면 design
+   design: 세로로 긴 시안. 높이를 맞춰 나란히
+   screenshot: 가로로 넓은 캡처. 폭 기준으로 나란히
+   gallery: 여러 장. 2열 그리드, 4:3으로 위쪽만 (전체는 클릭해서 원본으로) */
+
+   const ROW = css`
+    display:flex;
+    align-items:flex-start;
+    gap:var(--spacing-4);
+   `;
+
+   const VARIANTS = {
+    design:{
+       wrap:ROW,
+       img:css`
+        height:560px;
+        width:auto;
+        max-width :100%;
+        ${media.maxSm}{height:400px;}
+       `,
+    },
+    screenshot:{
+      wrap:ROW,
+      img:css`
+        width:100%;
+        max-width: 500px;
+        height: auto;
+      `,
+    },
+    gallery:{
+       wrap: css`
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: var(--spacing-4);
+        /* Figure의 align-items: center 때문에 이미지가 칸 폭을 못 채우는 걸 막는다 */
+         & > figure { align-items: stretch; }
+        ${media.maxSm}{ grid-template-columns: 1fr; }
+        `,
+        img:css`
+         width: 100%;
+        aspect-ratio: 4 / 3;
+        object-fit: cover;
+        object-position: top;
+        `,
+    }
+   };
+
+
 function DesignPreview({ design }) {
-  if (!design?.pc) return null;
+  if (!design?.images?.length) return null;
+  const variant =  design.variant ?? "design";
 
   return (
     <Column $gap={2}>
-      <Views>
-        <View image={design.pc} label="PC" />
-        {design.mobile && <View image={design.mobile} label="모바일" />}
+      <Views $variant={variant}>
+        {design.images.map((image)=>(
+           <View
+            key={image.src}
+            image={image}
+            variant={variant}
+           />
+        ))}
       </Views>
       {design.note && (
         <Text size="note" color="text-tertiary">{design.note}</Text>
@@ -24,14 +74,16 @@ function DesignPreview({ design }) {
   );
 }
 
-/* 기기 하나 — 이미지(원본 링크) + 아래 라벨 */
-function View({ image, label }) {
+/* 이미지 한 장 — 원본 링크 + 아래 캡션(있을 때만) */
+function View({ image, variant}) {
   return (
     <Figure>
       <ImgLink href={image.src} target="_blank" rel="noreferrer">
-        <Img src={image.src} alt={image.alt ?? `${label} 시안`} loading="lazy" />
+        <Img src={image.src} alt={image.alt ?? image.caption ?? ""} loading="lazy" $variant={variant}/>
       </ImgLink>
-      <Text as="figcaption" size="caption" color="text-tertiary">{label}</Text>
+      {image.caption &&(
+        <Text as="figcaption" size="caption" color="text-tertiary">{image.caption}</Text>
+      )}
     </Figure>
   );
 }
@@ -40,11 +92,9 @@ export default DesignPreview;
 
 //---------------------styled----------------//
 
-/* PC와 모바일을 위쪽 정렬로 나란히 */
+/* 배치는 variant가 정한다 — design·screenshot은 나란히, gallery는 그리드 */
 const Views = styled.div`
-  display: flex;
-  align-items: flex-start;
-  gap: var(--spacing-4);
+ ${({$variant})=> VARIANTS[$variant].wrap}
 `;
 
 const Figure = styled.figure`
@@ -68,16 +118,9 @@ const ImgLink = styled.a`
   }
 `;
 
-/* 높이만 고정하고 width: auto — PC(가로로 넓음)와 모바일(세로로 긺)이
-   각자 비율대로 폭이 정해져서, 두 페이지가 같은 높이로 나란히 선다 */
 const Img = styled.img`
   display: block;
-  height: 560px;
-  width: auto;
-  max-width: 100%;
   object-fit: contain;   /* 폭이 부족해 줄어들어도 찌그러지지 않게 */
 
-  ${media.maxSm} {
-    height: 400px;
-  }
+ ${({$variant})=>VARIANTS[$variant].img}
 `;

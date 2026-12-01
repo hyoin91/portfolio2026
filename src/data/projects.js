@@ -25,6 +25,13 @@ import iceLogo from "../assets/images/projects/ice/logo.svg";
 import estimateLogo from "../assets/images/projects/incheon-estimate/logo.svg";
 import estimateDesignFinal from "../assets/images/projects/incheon-estimate/designs/design-final.jpg";
 import estimateDesignFinalMobile from "../assets/images/projects/incheon-estimate/designs/design-final-mobile.jpg";
+import kosiLogo from "../assets/images/projects/kosi/logo.svg";
+import ibioSubResearcher from "../assets/images/projects/ibio/designs/sub-researcher.jpg";
+import ibioSubEquipment from "../assets/images/projects/ibio/designs/sub-equipment.jpg";
+import ibioSubSignup from "../assets/images/projects/ibio/designs/sub-signup.jpg";
+import ibioSubInquiry from "../assets/images/projects/ibio/designs/sub-inquiry.jpg";
+import incheonWaterLogo from "../assets/images/projects/incheon-water/logo.svg";
+import incheonWaterQualityPanel from "../assets/images/projects/incheon-water/pages/water-quality-panel.jpg";
 import { getTroubleshootings } from "./troubleshootings/index.js";
 
 export const ROLE_LABELS={
@@ -101,7 +108,7 @@ export const projects = [
     logo:nmfLogo,
     summary: "리뉴얼/웹접근성",
     /* 인증 태그 — 역할(roles)과 별개. 있으면 카드·상세 상단에 CertBadge로 나온다 */
-    certification: "WA 인증",
+    certifications: [{type:"WA", year:"2025"}],
     roles: ["publishing","design"],
     contribution: { publishing: 100, design: 50 },
     year: "2025",
@@ -138,11 +145,13 @@ export const projects = [
         detail: "메인 페이지 디자인 시안 제작, 기관 피드백 반영",
       },
     ],
-    /* 개요에 들어가는 최종 시안 — PC·모바일을 나란히, 세로로 긴 페이지라 각각 상자 안에서 스크롤한다.
-       mobile이 없으면 PC만 꽉 차게 나온다 */
+    /* 개요 이미지 — images는 몇 장이든 되고, 배치는 variant가 정한다(안 적으면 design: 높이 맞춰 나란히).
+       PC·모바일 같은 글자는 각 이미지의 caption으로 */
     finalDesign: {
-      pc: { src: nmfDesignFinal, alt: "박물관문화재단 메인 페이지 최종 디자인 시안 (PC)" },
-      mobile: { src: nmfDesignFinalMobile, alt: "박물관문화재단 메인 페이지 최종 디자인 시안 (모바일)" },
+      images: [
+        { src: nmfDesignFinal, alt: "박물관문화재단 메인 페이지 최종 디자인 시안 (PC)", caption: "PC" },
+        { src: nmfDesignFinalMobile, alt: "박물관문화재단 메인 페이지 최종 디자인 시안 (모바일)", caption: "모바일" },
+      ],
       note: "* 제작 당시 시안 기준이며, 현재 사이트는 이후 운영 과정에서 일부 변경되었습니다.",
     },
   },
@@ -202,11 +211,13 @@ export const projects = [
         detail: "클라이언트 피드백 반영, 공연 정보 및 예매 상태 업데이트",
       },
     ],
-    /* 개요에 들어가는 최종 시안 — PC·모바일을 나란히, 세로로 긴 페이지라 각각 상자 안에서 스크롤한다.
-       mobile이 없으면 PC만 꽉 차게 나온다 */
+    /* 개요 이미지 — images는 몇 장이든 되고, 배치는 variant가 정한다(안 적으면 design: 높이 맞춰 나란히).
+       PC·모바일 같은 글자는 각 이미지의 caption으로 */
     finalDesign: {
-      pc: { src: sacDesignFinal, alt: "예술의전당 메인 페이지 최종 디자인 시안 (PC)" },
-      mobile: { src: sacDesignFinalMobile, alt: "예술의전당 메인 페이지 최종 디자인 시안 (모바일)" },
+      images: [
+        { src: sacDesignFinal, alt: "예술의전당 메인 페이지 최종 디자인 시안 (PC)", caption: "PC" },
+        { src: sacDesignFinalMobile, alt: "예술의전당 메인 페이지 최종 디자인 시안 (모바일)", caption: "모바일" },
+      ],
       note: "* 제작 당시 시안 기준이며, 현재 사이트는 이후 운영 과정에서 일부 변경되었습니다.",
     },
   },
@@ -247,8 +258,10 @@ export const projects = [
       },
     ],
     finalDesign: {
-      pc: { src: iceDesignFinal, alt: "인천광역시교육청 학교지원단 메인 페이지 최종 디자인 (PC)" },
-      mobile: { src: iceDesignFinalMobile, alt: "인천광역시교육청 학교지원단 메인 페이지 최종 디자인 (모바일)" },
+      images: [
+        { src: iceDesignFinal, alt: "인천광역시교육청 학교지원단 메인 페이지 최종 디자인 (PC)", caption: "PC" },
+        { src: iceDesignFinalMobile, alt: "인천광역시교육청 학교지원단 메인 페이지 최종 디자인 (모바일)", caption: "모바일" },
+      ],
     },
   },
   {
@@ -258,14 +271,16 @@ export const projects = [
     logo: estimateLogo,
     summary: "구축/유지보수/웹접근성",
     /* 2021 구축 때 인증 획득 → 2023 유지보수 때 갱신 */
-    certification: "WA 인증 · 갱신",
+    certifications:[
+      {type:"WA", year:"2021"},
+      { type: "WA", year: "2023", renewal: true }],
     roles: ["publishing", "design"],
     contribution: { publishing: 100, design: 50 },
     year: "2023",
     period: "2021 구축 · 2023 유지보수",
     description:
       "인천시 추정분담금 시스템을 2021년에 구축하며 웹접근성 품질인증(WA)을 받았고, 2023년 같은 시스템의 유지보수를 다시 맡아 인증을 갱신했습니다.",
-    stack: ["HTML", "CSS", "jQuery"],
+    stack: ["HTML", "CSS", "jQuery","photoshop"],
     features: [],
     capabilities: [
       {
@@ -289,8 +304,131 @@ export const projects = [
     ],
     /* 임시 이미지 — ice 프로젝트 것을 복사해 둔 것. 같은 파일 이름으로 덮어쓰면 된다 */
     finalDesign: {
-      pc: { src: estimateDesignFinal, alt: "인천시 추정분담금 시스템 화면 (PC)" },
-      mobile: { src: estimateDesignFinalMobile, alt: "인천시 추정분담금 시스템 화면 (모바일)" },
+      images: [
+        { src: estimateDesignFinal, alt: "인천시 추정분담금 시스템 화면 (PC)", caption: "PC" },
+        { src: estimateDesignFinalMobile, alt: "인천시 추정분담금 시스템 화면 (모바일)", caption: "모바일" },
+      ],
+    },
+  },
+  {
+    id: "incheon-water",
+    name: "인천시 상수도사업본부",
+    logo: incheonWaterLogo,
+    summary: "유지보수",
+    /* 디자인은 자잘한 수정뿐이라 역할에서 뺀다 — 퍼블리싱(HTML·CSS·jQuery)만 */
+    roles: ["publishing"],
+    contribution: { publishing: 100 },
+    year: "2023",
+    period: "2023.05 - 2023.07",
+    description:
+      "인천시 상수도사업본부의 «우리집 수돗물» 서비스 유지보수에서 퍼블리싱을 맡았습니다.",
+    /* 상세 개요에만 덧붙는 문장 */
+    overviewNote:
+      "데이터 반출이 어려운 사업이라 개발 과장 2명과 함께 현장에 출근하며 작업했습니다.",
+    stack: ["HTML", "CSS", "jQuery"],
+    features: [],
+    capabilities: [
+      {
+        area: "퍼블리싱",
+        badge: "publishing",
+        title: "«우리집 수돗물» 화면 유지보수",
+        detail: "HTML, CSS 화면 수정과 jQuery 기능 수정",
+      },
+      {
+        area: "실무 경험",
+        badge: "frontend",
+        title: "보안 환경 현장 상주",
+        detail: "데이터 반출이 제한돼 인천시 상수도사업본부로 출근하며 작업",
+      },
+      {
+        area: "협업",
+        badge: "default",
+        title: "개발자와 현장 협업",
+        detail: "개발 과장 2명과 함께 상주하며 수정 사항 조율",
+      },
+    ],
+    /* 개요 화면 — 퍼블리싱한 실제 페이지. 모바일이 없으므로 PC만 꽉 차게 나온다.
+       카드 썸네일도 이 pc 이미지를 자동으로 쓴다 (ProjectCard의 getThumbnail) */
+    finalDesign: {
+      variant:"screenshot",
+      images: [{ src: incheonWaterQualityPanel, alt: "인천광역시 우리집 수돗물 배수지 수질정보 화면", caption: "작업 화면" }],
+    },
+  },
+  {
+    id: "kosi",
+    name: "중소기업벤처연구원",
+    logo: kosiLogo,
+    /* 화면은 직접 만들지 않았으므로 finalDesign 없음 — 인증서를 찾으면 thumbnail에 넣는다 */
+    summary: "웹접근성",
+    certifications: [{ type: "WA", year: "" }],   // ❓ 인증 받은 연도
+    roles: ["publishing"],                         // ❓ 퍼블리싱만 맞는지
+    contribution: { publishing: 100 },             // ❓ 기여도
+    year: "2023",                                      // ❓
+    period: "2023.03 - 2023.04",                                    // ❓ 예: "2024.03 - 2024.05"
+    description: 
+      "중소기업벤처연구원 홈페이지의 웹접근성을 개선해 웹접근성 품질인증(WA)을 획득했습니다.",
+    stack: ["HTML", "CSS","jQuery"],                        // ❓ jQuery도 썼는지
+    features: [],
+    capabilities: [
+      {
+        area: "웹접근성",
+        badge: "default",
+        title: "WA 웹접근성 품질인증 획득",
+        detail: "",                                // ❓ 실제로 고친 항목 (대체 텍스트, 초점 순서, 명도 대비 등)
+      },
+    ],
+  },
+  {
+    id: "ibio",
+    name: "인천테크노파크 아이바이오맵 구축",
+    /* 로고 파일을 올리면 맨 위에 import ibioLogo ... 를 추가하고 주석을 푼다.
+       import 없이 ibioLogo를 쓰면 «ibioLogo is not defined»로 앱 전체가 하얗게 죽는다 */
+    // logo: ibioLogo,
+    /* 메인·소개 페이지는 다른 사람이 만들어서 넣지 않는다 — 내가 맡은 서브 페이지 중 하나를 썸네일로 */
+    thumbnail: ibioSubEquipment,
+    summary: "구축",
+    roles: ["publishing", "design"],
+    /* 2명이 분업 — 메인·소개 페이지는 다른 1명, 나머지 서브 페이지 전부 내가 담당 */
+    contribution: { publishing: 70, design: 70 },
+    year: "2023",
+    period: "2023.02 - 2023.03",
+    description:
+      "바이오 기업·인력 정보와 바이오 장비 대여 정보를 제공하는 인천테크노파크 아이바이오맵 구축에서 메인·소개 페이지를 제외한 서브 페이지 전체의 디자인과 퍼블리싱을 맡았습니다.",
+    /* 상세 개요에만 덧붙는 문장 */
+    overviewNote:
+      "마감 기간이 짧아 2명이 화면을 나눠 맡고 작업 기간을 정해 진행했습니다. 각자 디자인한 화면을 직접 퍼블리싱하고 GitHub로 작업을 합쳤으며, PM·개발팀·외주 개발사와 협업했습니다.",
+    stack: ["HTML", "CSS", "jQuery", "figma", "GitHub"],
+    features: [],
+    capabilities: [
+      {
+        area: "디자인·퍼블리싱",
+        badge: "design",
+        title: "서브 페이지 전체 디자인 · 퍼블리싱",
+        detail: "메인·소개를 제외한 서브 페이지 전체를 디자인하고 HTML, CSS로 구현",
+      },
+      {
+        area: "협업",
+        badge: "default",
+        title: "짧은 마감 속 분업 진행",
+        detail: "2명이 화면별 담당과 작업 기간을 정해 분업, 각자 디자인한 화면을 직접 퍼블리싱하고 GitHub로 통합",
+      },
+      {
+        area: "실무 경험",
+        badge: "frontend",
+        title: "발주처 현장 협의",
+        detail: "인천테크노파크 외근, PM·개발팀·외주 개발사와 일정·작업 범위 협의",
+      },
+    ],
+    /* 개요 — 담당한 서브 페이지 여러 장을 2열 그리드로 */
+    finalDesign: {
+      variant: "gallery",
+      images: [
+        { src: ibioSubResearcher, alt: "아이바이오맵 인력정보 검색 화면", caption: "인력정보 검색" },
+        { src: ibioSubEquipment, alt: "아이바이오맵 바이오 장비 화면", caption: "바이오 장비" },
+        { src: ibioSubSignup, alt: "아이바이오맵 회원가입 화면", caption: "회원가입" },
+        { src: ibioSubInquiry, alt: "아이바이오맵 1:1 문의 화면", caption: "1:1 문의" },
+      ],
+      note: "* 메인·소개 페이지는 다른 작업자 담당이며, 직접 디자인·퍼블리싱한 서브 페이지 중 일부입니다.",
     },
   },
 ];
@@ -347,4 +485,17 @@ export function getRoleStats(){
     });
   });
   return counts;
+}
+/* 인증 태그 글자 — 갱신이 하나라도 있으면 "WA 인증 · 갱신". 인증이 없으면 null */
+export function  getCertLabel(project){
+  const certs =  project.certifications  ?? [];
+  if(!certs.length)return null;
+  
+  const  hasRenewal = certs.some((cert)=>cert.renewal);
+  return hasRenewal ? `${certs[0].type} 인증 · 갱신` 
+                    :  `${certs[0].type} 인증`;
+}
+/* 인증 총 건수 — Stats(홈 화면 오른쪽 위)가 사용 */
+export function getCertCount(type){
+  return projects.flatMap((project)=>project.certifications ?? []).filter((cert)=>cert.type === type).length;
 }

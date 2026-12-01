@@ -7,14 +7,14 @@ import Badge from "../ui/Badge";
 import CertBadge from "../ui/CertBadge";
 import Icon from "../ui/Icon";
 import { Column, Row, RowBetween, Wrap } from "../layout/Layout";
-import { ROLE_LABELS } from "../../data/projects";
+import { ROLE_LABELS ,  getCertLabel} from "../../data/projects";
 
 /* 카드 위 썸네일로 쓸 이미지 — 프로젝트마다 가진 이미지가 달라서 있는 것부터 차례로 고른다.
-   thumbnail(직접 지정) → 최종 시안 PC → 개요 intro 첫 장. 셋 다 없으면 회색 자리만 */
+   thumbnail(직접 지정) → 개요 이미지 첫 장 → 개요 intro 첫 장. 셋 다 없으면 회색 자리만 */
 function getThumbnail(project) {
   return (
     project.thumbnail ??
-    project.finalDesign?.pc?.src ??
+    project.finalDesign?.images?.[0]?.src ??
     project.introImages?.[0] ??
     null
   );
@@ -23,6 +23,7 @@ function getThumbnail(project) {
 /* Projects 목록의 카드 한 장 — 카드 전체가 상세 페이지(/projects/:id) 링크 */
 function ProjectCard({ project }) {
   const thumbnail = getThumbnail(project);
+  const certLabel = getCertLabel(project);
 
   return (
     <Card to={`/projects/${project.id}`}>
@@ -52,7 +53,7 @@ function ProjectCard({ project }) {
             );
           })}
           {/* 인증 받은 프로젝트만 — 역할 배지 뒤에 테두리형 태그 */}
-          {project.certification && <CertBadge>{project.certification}</CertBadge>}
+          {certLabel && <CertBadge>{certLabel}</CertBadge>}
         </Wrap>
 
         <Desc size="text">{project.description}</Desc>
