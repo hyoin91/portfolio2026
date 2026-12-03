@@ -32,6 +32,12 @@ import ibioSubResearcher from "../assets/images/projects/ibio/designs/sub-resear
 import ibioSubEquipment from "../assets/images/projects/ibio/designs/sub-equipment.jpg";
 import ibioSubSignup from "../assets/images/projects/ibio/designs/sub-signup.jpg";
 import ibioSubInquiry from "../assets/images/projects/ibio/designs/sub-inquiry.jpg";
+/* 인증서 원본이 없는 WA 프로젝트들이 같이 쓰는 썸네일 */
+import waCover from "../assets/images/projects/shared/wa-cover.jpg";
+import dccLogo from "../assets/images/projects/dcc/logo.svg";
+import dccSecureCover from "../assets/images/projects/dcc/secure-cover.png";
+import seoguFacilityLogo from "../assets/images/projects/incheon-seogu-facility/logo.svg";
+import ibioLogo from "../assets/images/projects/ibio/logo.svg";
 import incheonWaterLogo from "../assets/images/projects/incheon-water/logo.svg";
 import incheonWaterQualityPanel from "../assets/images/projects/incheon-water/pages/water-quality-panel.jpg";
 import igcLogo from "../assets/images/projects/igc/logo.svg";
@@ -370,7 +376,8 @@ export const projects = [
     id: "kosi",
     name: "중소기업벤처연구원",
     logo: kosiLogo,
-    /* 화면은 직접 만들지 않았으므로 finalDesign 없음 — 인증서를 찾으면 thumbnail에 넣는다 */
+    /* 화면은 직접 만들지 않았으므로 finalDesign 없음 — 썸네일은 WA 공용 커버 */
+    thumbnail: waCover,
     summary: "웹접근성",
     certifications: [{ type: "WA", year: "" }],   // ❓ 인증 받은 연도
     roles: ["publishing"],                         // ❓ 퍼블리싱만 맞는지
@@ -394,9 +401,7 @@ export const projects = [
     id: "ibio",
     featuredOrder: 3,
     name: "인천테크노파크 아이바이오맵 구축",
-    /* 로고 파일을 올리면 맨 위에 import ibioLogo ... 를 추가하고 주석을 푼다.
-       import 없이 ibioLogo를 쓰면 «ibioLogo is not defined»로 앱 전체가 하얗게 죽는다 */
-    // logo: ibioLogo,
+    logo: ibioLogo,
     summary: "구축",
     roles: ["publishing", "design"],
     /* 2명이 분업 — 메인·소개 페이지는 다른 1명, 나머지 서브 페이지 전부 내가 담당 */
@@ -511,8 +516,80 @@ export const projects = [
       note: "* 제작 당시 시안 기준이며, 현재 사이트는 이후 운영 과정에서 일부 변경되었을 수 있습니다.",
     },
   },
+  {
+    id: "incheon-seogu-facility",
+    name: "인천 서구시설관리공단",
+    logo: seoguFacilityLogo,
+    /* 화면을 새로 만든 작업이 아니라 finalDesign 없음 — 썸네일은 WA 공용 커버 */
+    thumbnail: waCover,
+    summary: "웹접근성",
+    certifications: [{ type: "WA", year: "2022" }],
+    roles: ["publishing"],
+    contribution: { publishing: 100 },
+    year: "2022",
+    period: "2022.03 - 2022.04",
+    description:
+      "인천 서구시설관리공단 홈페이지의 웹접근성을 개선해 웹접근성 품질인증(WA)을 획득했습니다.",
+    stack: ["HTML", "CSS"],                      // ❓ jQuery도 썼는지
+    features: [],
+    capabilities: [
+      {
+        area: "웹접근성",
+        badge: "default",
+        title: "WA 웹접근성 품질인증 획득",
+        detail: "",                                // ❓ 실제로 고친 항목 (대체 텍스트, 초점 순서, 명도 대비 등)
+      },
+    ],
+  },
+  {
+    /* 보안 서약 — 시스템 이름은 «OO통합정보시스템»으로 공개, 기관명·로고는 사용 허락받음.
+       화면 캡처는 쓰지 않는다. 기관명은 현재 이름 + (당시 이름) — 2022.11에 국군방첩사령부로 개칭 */
+    id: "integrated-info-system",
+    name: "OO통합정보시스템 구축",
+    logo: dccLogo,
+    summary: "구축 · 유지보수",
+    roles: ["publishing", "design"],
+    contribution: { publishing: 100, design: 100 },
+    year: "2022",
+    period: "2021.10 - 2022.03",
+    description:
+      "국군방첩사령부(당시 군사안보지원사령부)의 OO통합정보시스템 구축 프로젝트로, 전체 화면의 UI 디자인과 퍼블리싱을 담당했습니다.",
+    overviewNote:
+      "장기간 발주처에 상주하며 PM·PL·담당 주무관과 매일 소통하고 일간·주간 보고 체계에 맞춰 작업했습니다. 서버·연계 프로그램을 맡은 다른 회사 담당자들과도 협업한 대규모 프로젝트였으며, 구축 이후 유지보수도 현장 서버실에서 직접 진행했습니다. 보안 서약에 따라 시스템명과 화면은 공개하지 않습니다.",
+    stack: ["HTML", "CSS", "jQuery"],             // ❓ 실제로 쓴 기술 확인
+    features: [],
+    capabilities: [
+      {
+        area: "UI 디자인 · 퍼블리싱",
+        badge: "design",
+        title: "시스템 전체 화면 디자인 및 구현",
+        detail: "전체 화면의 UI 디자인부터 HTML, CSS 퍼블리싱까지 직접 수행",
+      },
+      {
+        area: "협업 및 보고",
+        badge: "default",
+        title: "상주 환경에서의 체계적인 협업",
+        detail: "PM·PL·담당 주무관과 매일 소통, 일간·주간 보고 체계에 맞춘 일정 관리",
+      },
+      {
+        area: "다자간 커뮤니케이션",
+        badge: "frontend",
+        title: "타사 담당자와의 연계 작업",
+        detail: "서버·연계 프로그램을 맡은 다른 회사 담당자들과 협의하며 화면 구현",
+      },
+      {
+        area: "유지보수",
+        badge: "publishing",
+        title: "보안 환경에서의 현장 유지보수",
+        detail: "구축 이후 발주처 서버실에서 직접 유지보수 작업 진행",
+      },
+    ],
+    /* 화면 대신 «보안상 비공개» 안내 이미지 — 개요 첫 장이라 카드 썸네일로도 쓰인다 */
+    finalDesign: {
+      images: [{ src: dccSecureCover, alt: "보안상 화면 비공개 안내", caption: "보안상 비공개" }],
+    },
+  },
 ];
-
 /* id로 하나 찾기 — ProjectDetail이 사용 */
 export function getProject(id){
     return projects.find((project)=> project.id === id);

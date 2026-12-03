@@ -10,7 +10,7 @@ import Icon from "../ui/Icon";
 
    function Breadcrumb({items}){
     return(
-        <nav area-label="현재위치">
+        <nav aria-label="현재위치">
             <List>
                 {items.map((item,index)=>{
                   const isLast = index === items.length -1;
