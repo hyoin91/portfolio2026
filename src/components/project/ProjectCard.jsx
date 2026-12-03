@@ -10,25 +10,28 @@ import { Column, Row, RowBetween, Wrap } from "../layout/Layout";
 import { ROLE_LABELS ,  getCertLabel} from "../../data/projects";
 
 /* 카드 위 썸네일로 쓸 이미지 — 프로젝트마다 가진 이미지가 달라서 있는 것부터 차례로 고른다.
-   thumbnail(직접 지정) → 개요 이미지 첫 장 → 개요 intro 첫 장. 셋 다 없으면 회색 자리만 */
-function getThumbnail(project) {
-  return (
+   thumbnail(직접 지정) → 개요 이미지 첫 장 → 개요 intro 첫 장. 셋 다 없으면 회색 자리만.
+   thumbnail은 배열도 된다(앱처럼 세로 화면 여러 장을 나란히) — 그래서 항상 배열로 돌려준다 */
+function getThumbnails(project) {
+  const picked =
     project.thumbnail ??
     project.finalDesign?.images?.[0]?.src ??
-    project.introImages?.[0] ??
-    null
-  );
+    project.introImages?.[0];
+  if (!picked) return [];
+  return Array.isArray(picked) ? picked : [picked];
 }
 
 /* Projects 목록의 카드 한 장 — 카드 전체가 상세 페이지(/projects/:id) 링크 */
 function ProjectCard({ project }) {
-  const thumbnail = getThumbnail(project);
+  const thumbnails = getThumbnails(project);
   const certLabel = getCertLabel(project);
 
   return (
     <Card to={`/projects/${project.id}`}>
       <Thumb>
-        {thumbnail ? <ThumbImg src={thumbnail} alt="" loading="lazy" /> : null}
+        {thumbnails.map((src) => (
+          <ThumbImg key={src} src={src} alt="" loading="lazy" />
+        ))}
       </Thumb>
 
       <Body $gap={3}>
@@ -93,15 +96,18 @@ const Card = styled(Link)`
 
 /* 썸네일 자리 — 가로로 넓게, 페이지 윗부분(첫 화면)만 */
 const Thumb = styled.div`
+  display: flex;   /* 여러 장이면 같은 폭으로 나란히 */
   aspect-ratio: 16 / 9;
-  background: var(--color-surface-placeholder);
+   gap: var(--spacing-2);
+  background: var(--color-surface-primary);   /* 흰색 — 썸네일 두 장 사이 틈이 카드 배경처럼 보이게 */
   border-bottom: 1px solid var(--color-border-default);
   overflow: hidden;
 `;
 
 const ThumbImg = styled.img`
   display: block;
-  width: 100%;
+  flex: 1;
+  min-width: 0;   /* 이미지 원래 폭 때문에 칸이 늘어나지 않게 */
   height: 100%;
   object-fit: cover;
   object-position: top;

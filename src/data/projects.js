@@ -4,6 +4,8 @@ import ddoksobiIntroRight from "../assets/images/projects/ddoksobi/intro/intro-r
 import ddoksobiPriceGraph from "../assets/images/projects/ddoksobi/features/price-graph.jpg";
 import ddoksobiAlertSetting from "../assets/images/projects/ddoksobi/features/alert-setting.jpg";
 import ddoksobiWishlistFolder from "../assets/images/projects/ddoksobi/features/wishlist-folder.jpg";
+import ddoksobiThumbPriceGraph from "../assets/images/projects/ddoksobi/thumbnails/price-graph.jpg";
+import ddoksobiThumbWishlist from "../assets/images/projects/ddoksobi/thumbnails/wishlist-folder.jpg";
 import ddoksobiLogo from "../assets/images/projects/ddoksobi/logo.png";
 import sacLogo from "../assets/images/projects/sac/logo.svg";
 import sacWireframeA from "../assets/images/projects/sac/wireframes/wireframe-a.png";
@@ -32,6 +34,14 @@ import ibioSubSignup from "../assets/images/projects/ibio/designs/sub-signup.jpg
 import ibioSubInquiry from "../assets/images/projects/ibio/designs/sub-inquiry.jpg";
 import incheonWaterLogo from "../assets/images/projects/incheon-water/logo.svg";
 import incheonWaterQualityPanel from "../assets/images/projects/incheon-water/pages/water-quality-panel.jpg";
+import igcLogo from "../assets/images/projects/igc/logo.svg";
+import igcMainA from "../assets/images/projects/igc/designs/main-a.png";
+import igcMainAMobile from "../assets/images/projects/igc/designs/main-a-mobile.png";
+import igcMainB from "../assets/images/projects/igc/designs/main-b.png";
+import igcSubRentalFacility from "../assets/images/projects/igc/designs/sub-rental-facility.png";
+import igcSubRentalSchedule from "../assets/images/projects/igc/designs/sub-rental-schedule.png";
+import igcSubRentalForm from "../assets/images/projects/igc/designs/sub-rental-form.png";
+import igcSubInquiry from "../assets/images/projects/igc/designs/sub-inquiry.png";
 import { getTroubleshootings } from "./troubleshootings/index.js";
 
 export const ROLE_LABELS={
@@ -42,6 +52,9 @@ export const ROLE_LABELS={
 export const projects = [
   {
     id: "ddoksobi",
+    featuredOrder: 1,
+    /* 앱이라 세로 화면 — 카드 썸네일에 두 장을 나란히 */
+    thumbnail: [ddoksobiIntroLeft, ddoksobiIntroRight],
     name: "똑소비",
     summary: "최저가 알림 서비스",
     roles: ["frontend", "publishing", "design"],
@@ -62,7 +75,7 @@ export const projects = [
     qrCaption: "모바일에서 열기",
     /* 개요 이미지 — 한 장을 좌우로 나눈 그림이라 순서대로 틈 없이 붙인다.
      없으면 개요가 글만 나온다 */
-    introImages: [ddoksobiIntroLeft, ddoksobiIntroRight],
+    introImages: [ddoksobiThumbPriceGraph, ddoksobiThumbWishlist, ddoksobiIntroLeft, ddoksobiIntroRight],
     /* 목록(Latest Updates·Recently Project) 앞에 붙는 작은 로고. 없으면 색 네모 */
     logo: ddoksobiLogo,
     /* title = 대시보드·상세 공통 제목
@@ -145,12 +158,12 @@ export const projects = [
         detail: "메인 페이지 디자인 시안 제작, 기관 피드백 반영",
       },
     ],
-    /* 개요 이미지 — images는 몇 장이든 되고, 배치는 variant가 정한다(안 적으면 design: 높이 맞춰 나란히).
+    /* 개요 이미지 — images는 몇 장이든 되고, 폭 고정·높이는 비율대로, 모바일은 device: "mobile".
        PC·모바일 같은 글자는 각 이미지의 caption으로 */
     finalDesign: {
       images: [
         { src: nmfDesignFinal, alt: "박물관문화재단 메인 페이지 최종 디자인 시안 (PC)", caption: "PC" },
-        { src: nmfDesignFinalMobile, alt: "박물관문화재단 메인 페이지 최종 디자인 시안 (모바일)", caption: "모바일" },
+        { src: nmfDesignFinalMobile, alt: "박물관문화재단 메인 페이지 최종 디자인 시안 (모바일)", caption: "모바일", device: "mobile" },
       ],
       note: "* 제작 당시 시안 기준이며, 현재 사이트는 이후 운영 과정에서 일부 변경되었습니다.",
     },
@@ -211,12 +224,12 @@ export const projects = [
         detail: "클라이언트 피드백 반영, 공연 정보 및 예매 상태 업데이트",
       },
     ],
-    /* 개요 이미지 — images는 몇 장이든 되고, 배치는 variant가 정한다(안 적으면 design: 높이 맞춰 나란히).
+    /* 개요 이미지 — images는 몇 장이든 되고, 폭 고정·높이는 비율대로, 모바일은 device: "mobile".
        PC·모바일 같은 글자는 각 이미지의 caption으로 */
     finalDesign: {
       images: [
         { src: sacDesignFinal, alt: "예술의전당 메인 페이지 최종 디자인 시안 (PC)", caption: "PC" },
-        { src: sacDesignFinalMobile, alt: "예술의전당 메인 페이지 최종 디자인 시안 (모바일)", caption: "모바일" },
+        { src: sacDesignFinalMobile, alt: "예술의전당 메인 페이지 최종 디자인 시안 (모바일)", caption: "모바일", device: "mobile" },
       ],
       note: "* 제작 당시 시안 기준이며, 현재 사이트는 이후 운영 과정에서 일부 변경되었습니다.",
     },
@@ -260,7 +273,7 @@ export const projects = [
     finalDesign: {
       images: [
         { src: iceDesignFinal, alt: "인천광역시교육청 학교지원단 메인 페이지 최종 디자인 (PC)", caption: "PC" },
-        { src: iceDesignFinalMobile, alt: "인천광역시교육청 학교지원단 메인 페이지 최종 디자인 (모바일)", caption: "모바일" },
+        { src: iceDesignFinalMobile, alt: "인천광역시교육청 학교지원단 메인 페이지 최종 디자인 (모바일)", caption: "모바일", device: "mobile" },
       ],
     },
   },
@@ -306,7 +319,7 @@ export const projects = [
     finalDesign: {
       images: [
         { src: estimateDesignFinal, alt: "인천시 추정분담금 시스템 화면 (PC)", caption: "PC" },
-        { src: estimateDesignFinalMobile, alt: "인천시 추정분담금 시스템 화면 (모바일)", caption: "모바일" },
+        { src: estimateDesignFinalMobile, alt: "인천시 추정분담금 시스템 화면 (모바일)", caption: "모바일", device: "mobile" },
       ],
     },
   },
@@ -350,7 +363,6 @@ export const projects = [
     /* 개요 화면 — 퍼블리싱한 실제 페이지. 모바일이 없으므로 PC만 꽉 차게 나온다.
        카드 썸네일도 이 pc 이미지를 자동으로 쓴다 (ProjectCard의 getThumbnail) */
     finalDesign: {
-      variant:"screenshot",
       images: [{ src: incheonWaterQualityPanel, alt: "인천광역시 우리집 수돗물 배수지 수질정보 화면", caption: "작업 화면" }],
     },
   },
@@ -380,12 +392,11 @@ export const projects = [
   },
   {
     id: "ibio",
+    featuredOrder: 3,
     name: "인천테크노파크 아이바이오맵 구축",
     /* 로고 파일을 올리면 맨 위에 import ibioLogo ... 를 추가하고 주석을 푼다.
        import 없이 ibioLogo를 쓰면 «ibioLogo is not defined»로 앱 전체가 하얗게 죽는다 */
     // logo: ibioLogo,
-    /* 메인·소개 페이지는 다른 사람이 만들어서 넣지 않는다 — 내가 맡은 서브 페이지 중 하나를 썸네일로 */
-    thumbnail: ibioSubEquipment,
     summary: "구축",
     roles: ["publishing", "design"],
     /* 2명이 분업 — 메인·소개 페이지는 다른 1명, 나머지 서브 페이지 전부 내가 담당 */
@@ -393,42 +404,111 @@ export const projects = [
     year: "2023",
     period: "2023.02 - 2023.03",
     description:
-      "바이오 기업·인력 정보와 바이오 장비 대여 정보를 제공하는 인천테크노파크 아이바이오맵 구축에서 메인·소개 페이지를 제외한 서브 페이지 전체의 디자인과 퍼블리싱을 맡았습니다.",
+      "바이오 기업·인력 정보와 바이오 장비 대여 정보를 제공하는 인천테크노파크 아이바이오맵 구축 프로젝트입니다.",
     /* 상세 개요에만 덧붙는 문장 */
     overviewNote:
-      "마감 기간이 짧아 2명이 화면을 나눠 맡고 작업 기간을 정해 진행했습니다. 각자 디자인한 화면을 직접 퍼블리싱하고 GitHub로 작업을 합쳤으며, PM·개발팀·외주 개발사와 협업했습니다.",
+      "메인·소개 페이지를 제외한 서브 페이지 전체의 UI 디자인과 퍼블리싱을 담당했습니다. 짧은 제작 일정에 맞춰 2명이 화면을 분담하고, 각자 담당 화면의 디자인부터 퍼블리싱까지 진행했습니다. 이후 GitHub를 통해 작업물을 통합했으며, PM·개발팀·외주 개발사와 협업하고 발주처 현장 협의에도 참여했습니다.",
     stack: ["HTML", "CSS", "jQuery", "figma", "GitHub"],
     features: [],
     capabilities: [
       {
-        area: "디자인·퍼블리싱",
+        area: "UI 디자인 · 퍼블리싱",
         badge: "design",
-        title: "서브 페이지 전체 디자인 · 퍼블리싱",
-        detail: "메인·소개를 제외한 서브 페이지 전체를 디자인하고 HTML, CSS로 구현",
+        title: "서브 페이지 전체 디자인 및 구현",
+        detail: "메인·소개 페이지를 제외한 서브 페이지 전체 디자인, 담당 화면의 UI 디자인부터 HTML, CSS 퍼블리싱까지 직접 수행",
       },
       {
-        area: "협업",
+        area: "협업 및 버전 관리",
         badge: "default",
-        title: "짧은 마감 속 분업 진행",
-        detail: "2명이 화면별 담당과 작업 기간을 정해 분업, 각자 디자인한 화면을 직접 퍼블리싱하고 GitHub로 통합",
+        title: "GitHub 기반 분업 및 작업물 통합",
+        detail: "2명이 화면별 담당 범위와 작업 일정을 나눠 병렬 작업 진행, 각자 디자인 및 퍼블리싱한 결과물을 GitHub를 통해 통합",
       },
       {
-        area: "실무 경험",
+        area: "실무 커뮤니케이션",
         badge: "frontend",
-        title: "발주처 현장 협의",
-        detail: "인천테크노파크 외근, PM·개발팀·외주 개발사와 일정·작업 범위 협의",
+        title: "발주처 및 개발 관계자 협의",
+        detail: "인천테크노파크 현장 협의 참여, PM·개발팀·외주 개발사와 일정 및 작업 범위 조율",
       },
     ],
-    /* 개요 — 담당한 서브 페이지 여러 장을 2열 그리드로 */
+    /* 개요 — 담당한 서브 페이지 여러 장. 자리가 모자라면 다음 줄로 넘어간다 */
     finalDesign: {
-      variant: "gallery",
       images: [
-        { src: ibioSubResearcher, alt: "아이바이오맵 인력정보 검색 화면", caption: "인력정보 검색" },
         { src: ibioSubEquipment, alt: "아이바이오맵 바이오 장비 화면", caption: "바이오 장비" },
-        { src: ibioSubSignup, alt: "아이바이오맵 회원가입 화면", caption: "회원가입" },
+        { src: ibioSubResearcher, alt: "아이바이오맵 인력정보 검색 화면", caption: "인력정보 검색" },
         { src: ibioSubInquiry, alt: "아이바이오맵 1:1 문의 화면", caption: "1:1 문의" },
+        { src: ibioSubSignup, alt: "아이바이오맵 회원가입 화면", caption: "회원가입" },
       ],
       note: "* 메인·소개 페이지는 다른 작업자 담당이며, 직접 디자인·퍼블리싱한 서브 페이지 중 일부입니다.",
+    },
+  },
+  {
+    id: "igc",
+    featuredOrder: 2,
+    name: "IGC 입주자관리시스템 구축",
+    logo: igcLogo,
+    summary: "구축",
+    roles: ["publishing", "design"],
+    contribution: { publishing: 100, design: 100 },
+    year: "2022",
+    period: "2022.09 - 2022.12",
+    description:
+      "인천글로벌캠퍼스 입주자를 위한 시설 대관 신청 및 사용료·관리비 납부 시스템 구축 프로젝트입니다.",
+    overviewNote:
+      "전체 화면의 UI 디자인과 퍼블리싱을 담당했으며, 사내 개발자 2명, PM 1명과 협업했습니다. 메인 디자인 시안 2종을 제안해 최종 1안이 선정되었으며, 기관 요청에 따라 캠퍼스 일러스트를 직접 제작해 메인 배너에 적용했습니다. 이후 하이브리드 앱으로도 배포되면서 앱 아이콘 등 앱 관련 디자인 작업까지 담당했습니다.",
+    stack: ["HTML", "CSS", "jQuery", "figma"],   // ❓ figma 맞는지 확인
+    features: [],
+    /* 서브 화면이 많아서 개요에는 메인만, 나머지 시안은 핵심 역량으로 */
+    capabilities: [
+      {
+        area: "UI 디자인",
+        badge: "design",
+        title: "메인 및 서브 페이지 전체 UI 디자인",
+        detail: "메인 시안 2종 제안 및 최종 1안 선정, 캠퍼스 일러스트 직접 제작 및 메인 배너 적용",
+        imageGroups: [
+          {
+            label: "메인 시안",
+            images: [
+              { src: igcMainA, caption: "1안 (선정)" },
+              { src: igcMainB, caption: "2안" },
+            ],
+          },
+          {
+            label: "서브 페이지",
+            images: [
+              { src: igcSubRentalFacility, caption: "대관 신청 · 시설물 선택" },
+              { src: igcSubRentalSchedule, caption: "대관 신청 · 일정 선택" },
+              { src: igcSubRentalForm, caption: "대관 신청 · 신청서 작성" },
+              { src: igcSubInquiry, caption: "1:1 문의" },
+            ],
+          },
+        ],
+      },
+      {
+        area: "웹 퍼블리싱",
+        badge: "publishing",
+        title: "전체 페이지 HTML, CSS, jQuery 퍼블리싱",
+        detail: "PC·모바일 반응형 화면 구현, 하이브리드 앱 환경을 고려한 화면 구현",
+      },
+      {
+        area: "서비스 흐름 이해",
+        badge: "frontend",
+        title: "시설 선택부터 일정 선택, 신청서 작성까지 대관 신청 단계별 화면 구성",
+        detail: "사용료·관리비 납부가 연결되는 서비스 흐름을 고려한 UI 구현",
+      },
+      {
+        area: "협업 및 업무 확장",
+        badge: "default",
+        title: "사내 개발자 2명, PM 1명과 협업",
+        detail: "하이브리드 앱 배포에 따른 앱 아이콘 등 추가 디자인 작업",
+      },
+    ],
+    /* 개요 — 선정된 메인 1안 (PC·모바일) */
+    finalDesign: {
+      images: [
+        { src: igcMainA, alt: "IGC 입주자관리시스템 메인 페이지 1안 (PC)", caption: "PC" },
+        { src: igcMainAMobile, alt: "IGC 입주자관리시스템 메인 페이지 1안 (모바일)", caption: "모바일", device: "mobile" },
+      ],
+      note: "* 제작 당시 시안 기준이며, 현재 사이트는 이후 운영 과정에서 일부 변경되었을 수 있습니다.",
     },
   },
 ];

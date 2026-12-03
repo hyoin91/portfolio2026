@@ -3,11 +3,11 @@ import { Clock, Folder, Accessibility } from "lucide-react";
 import StatItem from "./StatItem";
 import { RowBetween } from "../../layout/Layout";
 import {media}from "../../../styles/media"
-import { getCertCount } from "../../../data/projects";
+import { getCertCount,projects } from "../../../data/projects";
 
 const stats = [
   { icon: Clock, value: "3+", label: "Years" },
-  { icon: Folder, value: "21", label: "Projects" },
+  { icon: Folder, value: projects.length , label: "Projects" },
   { icon: Accessibility, value:getCertCount("WA"), label: "WCAG" },
 ];
 

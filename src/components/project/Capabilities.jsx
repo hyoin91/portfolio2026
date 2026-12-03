@@ -93,17 +93,17 @@ const TitleRow = styled(Row)`
 `;
 
 
-/* 묶음끼리 나란히(넓은 화면) — 자리가 모자라면 아래로 넘어간다 */
+/* 묶음끼리 위아래로 쌓는다 (메인 시안 / 서브 페이지 …) */
 const Groups = styled.div`
   display: flex;
-  flex-wrap: wrap;
-  gap: var(--spacing-5) var(--spacing-8);
+  flex-direction: column;
+  gap: var(--spacing-5);
 `;
 
-/* 썸네일 — 한 장 최대 150px. 좁은 화면에선 3등분 */
+/* 썸네일 — 한 장 150px, 들어가는 만큼 한 줄에. 좁은 화면에선 3등분 */
 const Thumbs = styled.div`
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 150px));
+  grid-template-columns: repeat(auto-fill, 150px);
   gap: var(--spacing-3);
 
   ${media.maxSm} {

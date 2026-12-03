@@ -1,11 +1,10 @@
 import { useParams, Link } from "react-router-dom";
 import styled from "styled-components";
-import { ArrowLeft } from "lucide-react";
 
 import Text from "../../components/ui/Text";
 import Badge from "../../components/ui/Badge";
-import Icon from "../../components/ui/Icon";
 import Section from "../../components/common/Section";
+import Breadcrumb from "../../components/common/Breadcrumb";
 import CodeBlock from "../../components/project/CodeBlock";
 import { Column, Row, Wrap } from "../../components/layout/Layout";
 
@@ -29,12 +28,16 @@ function TroubleshootingDetail() {
   return (
     <Page $gap={6}>
       <Column $gap={3}>
-        <BackLink to={`/projects/${id}`}>
-          <Icon component={ArrowLeft} size="sm" color="text-secondary" />
-          <Text size="note" color="text-secondary">
-            {project?.name ?? "프로젝트"} 트러블슈팅
-          </Text>
-        </BackLink>
+        <Breadcrumb
+         items={[
+            {label:"Home" ,  to:"/"},
+            {label: "Projects", to:"/projects" },
+            {label: project?.name ?? "프로젝트", to: `/projects/${id}`},
+            {label:"트러블슈팅"}
+          ]}
+        />
+         
+      
 
         <Text as="h1" size="heading">{item.title}</Text>
 
@@ -188,13 +191,6 @@ function WhoList({ rows }) {
 /* 페이지 맨 아래 여백 — 마지막 카드가 화면 끝에 붙어 보이지 않게 */
 const Page = styled(Column)`
   padding-bottom: var(--spacing-16);
-`;
-
-const BackLink = styled(Link)`
-  display: inline-flex;
-  align-items: center;
-  gap: var(--spacing-1);
-  align-self: flex-start;
 `;
 
 const Steps = styled.ol`

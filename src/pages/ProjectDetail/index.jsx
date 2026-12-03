@@ -5,6 +5,7 @@ import Text from "../../components/ui/Text";
 import Badge from "../../components/ui/Badge";
 import CertBadge from "../../components/ui/CertBadge";
 import Section from "../../components/common/Section";
+import Breadcrumb from "../../components/common/Breadcrumb";
 import { Column, Row, Wrap } from "../../components/layout/Layout";
 
 import Troubleshooting from "../../components/project/Troubleshooting";
@@ -13,6 +14,7 @@ import DesignPreview from "../../components/project/DesignPreview";
 
 import { getProject, ROLE_LABELS, getCertLabel } from "../../data/projects";
 import { media } from "../../styles/media";
+
 
 function ProjectDetail() {
   const { id } = useParams();
@@ -34,6 +36,13 @@ function ProjectDetail() {
   return (
     <Page $gap={8}>
       <Column $gap={2}>
+        <Breadcrumb
+          items={[
+            {label : "Home" , to:"/"},
+            {label:"Projects",to:"/projects"},
+            {label: project.name},
+          ]}
+        />
         <TitleRow $gap={3}>
           {/* 로고가 없는 프로젝트는 제목만 나온다 */}
           {project.logo && <TitleLogo src={project.logo} alt="" />}
