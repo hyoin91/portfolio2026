@@ -99,28 +99,30 @@ const Toolbar = styled.div`
 `;
 
 /* 정렬 — 필터 칩과 헷갈리지 않게 테두리 안의 2칸 토글 */
+/* 필터 칩은 파란색(brand), 정렬은 무채색 — 색으로 두 그룹을 구분한다 */
 const Sorts = styled.div`
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--spacing-2);
+  display: inline-flex;
+  padding: var(--spacing-1);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--border-radius-pill);
+  background: var(--color-surface-primary);
 `;
 
+/* 선택된 칸 = 진한 무채색(text-primary 배경 + text-inverse 글자) — 다크에선 둘이 같이 뒤집힌다 */
 const SortButton = styled.button`
   display: inline-flex;
   align-items: center;
-  gap: var(--spacing-2);
-  padding: var(--component-chip-default-padding-y) var(--component-chip-default-padding-x);
+  padding: var(--spacing-1) var(--spacing-3);
   border: none;
-  border-radius: var(--component-chip-default-radius);
+  border-radius: var(--border-radius-pill);
   font: inherit;
   font-size: var(--font-sizes-14);
   font-weight: var(--font-weights-medium);
   cursor: pointer;
   transition: background var(--motion-fast), color var(--motion-fast);
-  background: ${({ $selected }) =>
-    $selected ? "var(--component-chip-selected-background)" : "var(--component-chip-default-background)"};
+  background: ${({ $selected }) => ($selected ? "var(--color-text-primary)" : "transparent")};
   color: ${({ $selected }) =>
-    $selected ? "var(--component-chip-selected-text)" : "var(--component-chip-default-text)"};
+    $selected ? "var(--color-text-inverse)" : "var(--color-text-secondary)"};
 
   &:focus-visible {
     outline: 2px solid var(--color-border-focus);

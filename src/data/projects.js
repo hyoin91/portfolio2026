@@ -48,6 +48,12 @@ import igcSubRentalFacility from "../assets/images/projects/igc/designs/sub-rent
 import igcSubRentalSchedule from "../assets/images/projects/igc/designs/sub-rental-schedule.png";
 import igcSubRentalForm from "../assets/images/projects/igc/designs/sub-rental-form.png";
 import igcSubInquiry from "../assets/images/projects/igc/designs/sub-inquiry.png";
+import goyangLogo from "../assets/images/projects/goyang-culture/logo.svg";
+import goyangMain from "../assets/images/projects/goyang-culture/designs/main.jpg";
+import goyangSubRentalStatus from "../assets/images/projects/goyang-culture/designs/sub-rental-status.jpg";
+import goyangSubRentalSchedule from "../assets/images/projects/goyang-culture/designs/sub-rental-schedule.jpg";
+import goyangSubSignup from "../assets/images/projects/goyang-culture/designs/sub-signup.jpg";
+import goyangSubSpaceIntro from "../assets/images/projects/goyang-culture/designs/sub-space-intro.jpg";
 import { getTroubleshootings } from "./troubleshootings/index.js";
 
 export const ROLE_LABELS={
@@ -176,6 +182,7 @@ export const projects = [
   },
   {
     id: "sac",
+    featuredOrder: 5,
     name: "예술의전당",
     logo: sacLogo,
     summary: "리뉴얼",
@@ -242,6 +249,7 @@ export const projects = [
   },
   {
     id: "ice",
+    featuredOrder: 6,
     name: "인천시교육청 학교지원단",
     logo: iceLogo,
     summary: "리뉴얼",
@@ -399,10 +407,9 @@ export const projects = [
   },
   {
     id: "ibio",
-    featuredOrder: 3,
-    name: "인천테크노파크 아이바이오맵 구축",
+    name: "인천테크노파크",
     logo: ibioLogo,
-    summary: "구축",
+    summary: "아이바이오맵 구축",
     roles: ["publishing", "design"],
     /* 2명이 분업 — 메인·소개 페이지는 다른 1명, 나머지 서브 페이지 전부 내가 담당 */
     contribution: { publishing: 70, design: 70 },
@@ -449,9 +456,9 @@ export const projects = [
   {
     id: "igc",
     featuredOrder: 2,
-    name: "IGC 입주자관리시스템 구축",
+    name: "인천글로벌 캠퍼스",
     logo: igcLogo,
-    summary: "구축",
+    summary: "입주자관리시스템 구축",
     roles: ["publishing", "design"],
     contribution: { publishing: 100, design: 100 },
     year: "2022",
@@ -542,20 +549,21 @@ export const projects = [
     ],
   },
   {
-    /* 보안 서약 — 시스템 이름은 «OO통합정보시스템»으로 공개, 기관명·로고는 사용 허락받음.
+    /* 보안 서약 — 시스템 이름(북한통합정보시스템)·기관명·로고는 공개 허락받음.
        화면 캡처는 쓰지 않는다. 기관명은 현재 이름 + (당시 이름) — 2022.11에 국군방첩사령부로 개칭 */
     id: "integrated-info-system",
-    name: "OO통합정보시스템 구축",
+    featuredOrder: 3,
+    name: "군사안보지원사령부",
     logo: dccLogo,
-    summary: "구축 · 유지보수",
+    summary: "북한통합정보시스템 구축/유지보수",
     roles: ["publishing", "design"],
     contribution: { publishing: 100, design: 100 },
     year: "2022",
     period: "2021.10 - 2022.03",
     description:
-      "국군방첩사령부(당시 군사안보지원사령부)의 OO통합정보시스템 구축 프로젝트로, 전체 화면의 UI 디자인과 퍼블리싱을 담당했습니다.",
+      "국군방첩사령부(당시 군사안보지원사령부)의 북한통합정보시스템 구축 프로젝트로, 전체 화면의 UI 디자인과 퍼블리싱을 담당했습니다.",
     overviewNote:
-      "장기간 발주처에 상주하며 PM·PL·담당 주무관과 매일 소통하고 일간·주간 보고 체계에 맞춰 작업했습니다. 서버·연계 프로그램을 맡은 다른 회사 담당자들과도 협업한 대규모 프로젝트였으며, 구축 이후 유지보수도 현장 서버실에서 직접 진행했습니다. 보안 서약에 따라 시스템명과 화면은 공개하지 않습니다.",
+      "장기간 발주처에 상주하며 PM·PL·담당 주무관과 매일 소통하고 일간·주간 보고 체계에 맞춰 작업했습니다. 서버·연계 프로그램을 맡은 다른 회사 담당자들과도 협업한 대규모 프로젝트였으며, 구축 이후 유지보수도 현장 서버실에서 직접 진행했습니다. 보안 서약에 따라 화면은 공개하지 않습니다.",
     stack: ["HTML", "CSS", "jQuery"],             // ❓ 실제로 쓴 기술 확인
     features: [],
     capabilities: [
@@ -587,6 +595,65 @@ export const projects = [
     /* 화면 대신 «보안상 비공개» 안내 이미지 — 개요 첫 장이라 카드 썸네일로도 쓰인다 */
     finalDesign: {
       images: [{ src: dccSecureCover, alt: "보안상 화면 비공개 안내", caption: "보안상 비공개" }],
+    },
+  },
+  {
+    id: "goyang-culture",
+    name: "고양생활문화센터",
+    logo: goyangLogo,
+    summary: "홈페이지 전체 리뉴얼",
+    roles: ["publishing", "design"],
+    contribution: { publishing: 100, design: 100 },
+    year: "2021",
+    period: "2021.08 - 2021.11",
+    description:
+      "고양문화재단이 운영하는 생활문화센터 3곳(아람·호수·어울림마당)의 홈페이지 전체 리뉴얼 프로젝트로, 전체 화면의 UI 디자인과 퍼블리싱을 담당했습니다.",
+    overviewNote:
+      "처음으로 맡은 전체 리뉴얼 프로젝트였고, 대관 신청과 대관료 결제 흐름을 처음 다뤄 본 프로젝트이기도 합니다. 사내 개발과장·개발대리와 함께 작업했으며, 디자인 완성도를 중요하게 여기는 발주처와 수시로 소통하며 시안을 다듬었습니다.",
+    stack: ["HTML", "CSS", "jQuery"],             // ❓ 실제로 쓴 기술 확인
+    features: [],
+    /* 개요에는 메인만, 서브 페이지 시안은 핵심 역량으로 (IGC와 같은 구성) */
+    capabilities: [
+      {
+        area: "UI 디자인",
+        badge: "design",
+        title: "메인 및 서브 페이지 전체 UI 디자인",
+        detail: "센터 3곳의 공간 소개, 대관 현황, 대관 신청, 회원가입 등 전체 화면 디자인",
+        imageGroups: [
+          {
+            label: "서브 페이지",
+            images: [
+              { src: goyangSubRentalStatus, caption: "대관현황 · 월별 달력" },
+              { src: goyangSubRentalSchedule, caption: "대관신청 · 일정 선택 및 대관료" },
+              { src: goyangSubSpaceIntro, caption: "마당소개 · 단면도 및 공간안내" },
+              { src: goyangSubSignup, caption: "회원가입 · 약관동의 및 본인인증" },
+            ],
+          },
+        ],
+      },
+      {
+        area: "웹 퍼블리싱",
+        badge: "publishing",
+        title: "전체 페이지 HTML, CSS, jQuery 퍼블리싱",
+        detail: "PC·모바일 화면 구현",
+      },
+      {
+        area: "서비스 흐름 이해",
+        badge: "frontend",
+        title: "대관 신청부터 대관료 결제까지 단계별 화면 구성",
+        detail: "내규 동의 → 기본정보 → 일정 선택 → 신청 완료로 이어지는 4단계 흐름과 대관료 산출 화면 구현",
+      },
+      {
+        area: "협업 및 커뮤니케이션",
+        badge: "default",
+        title: "사내 개발자 2명과 협업, 발주처와 긴밀한 소통",
+        detail: "디자인을 중시하는 발주처의 피드백을 수시로 반영하며 시안 완성도를 높임",
+      },
+    ],
+    /* 개요 — 메인 페이지 */
+    finalDesign: {
+      images: [{ src: goyangMain, alt: "고양생활문화센터 메인 페이지", caption: "메인" }],
+      note: "* 제작 당시 시안 기준이며, 현재 사이트는 이후 운영 과정에서 일부 변경되었을 수 있습니다.",
     },
   },
 ];
