@@ -54,6 +54,19 @@ import goyangSubRentalStatus from "../assets/images/projects/goyang-culture/desi
 import goyangSubRentalSchedule from "../assets/images/projects/goyang-culture/designs/sub-rental-schedule.jpg";
 import goyangSubSignup from "../assets/images/projects/goyang-culture/designs/sub-signup.jpg";
 import goyangSubSpaceIntro from "../assets/images/projects/goyang-culture/designs/sub-space-intro.jpg";
+import waterLogo from "../assets/images/projects/water-system/logo.svg";
+import waterMain from "../assets/images/projects/water-system/designs/main.jpg";
+import waterMainMobile from "../assets/images/projects/water-system/designs/main-mobile.jpg";
+import waterSubStatus from "../assets/images/projects/water-system/designs/sub-status.jpg";
+import waterSubStatusMobile from "../assets/images/projects/water-system/designs/sub-status-mobile.jpg";
+import waterSubFlow from "../assets/images/projects/water-system/designs/sub-flow.jpg";
+import schoolLogo from "../assets/images/projects/school/logo.svg";
+import schoolMain from "../assets/images/projects/school/designs/main.jpg";
+import schoolMainMobile from "../assets/images/projects/school/designs/main-mobile.jpg";
+import schoolSubIndexGuide from "../assets/images/projects/school/designs/sub-index-guide.jpg";
+import schoolSurveyInfo from "../assets/images/projects/school/designs/survey-info.jpg";
+import schoolSurveyQuestions from "../assets/images/projects/school/designs/survey-questions.jpg";
+import schoolSurveyQuestionsMobile from "../assets/images/projects/school/designs/survey-questions-mobile.jpg";
 import { getTroubleshootings } from "./troubleshootings/index.js";
 
 export const ROLE_LABELS={
@@ -653,6 +666,122 @@ export const projects = [
     /* 개요 — 메인 페이지 */
     finalDesign: {
       images: [{ src: goyangMain, alt: "고양생활문화센터 메인 페이지", caption: "메인" }],
+      note: "* 제작 당시 시안 기준이며, 현재 사이트는 이후 운영 과정에서 일부 변경되었을 수 있습니다.",
+    },
+  },
+   {
+    id: "water-system",
+    name: "수자원공사",
+    logo: waterLogo,
+    summary: "아라뱃길 물관리시스템 구축",
+    roles: ["publishing", "design"],
+    contribution: { publishing: 100, design: 100 },
+    year: "2021",
+    period: "2021.06 - 2021.08",
+    description:
+      "경인아라뱃길의 수위·강우·수질·유수소통 정보를 한 화면에서 모니터링하는 물관리 시스템 구축 프로젝트로, 전체 화면의 UI 디자인과 퍼블리싱을 담당했습니다.",
+    overviewNote:
+      "전체 화면의 UI 디자인과 퍼블리싱을 맡아 사내 개발대리 1명과 협업했습니다.",
+    stack: ["HTML", "CSS", "jQuery", "Photoshop", "Illustrator"],   // ❓ 실제로 쓴 기술 확인
+    features: [],
+    /* 개요에는 메인(PC·모바일)만, 서브 페이지 시안은 핵심 역량으로 (IGC와 같은 구성) */
+    capabilities: [
+      {
+        area: "UI 디자인",
+        badge: "design",
+        title: "관제형 대시보드 및 서브 페이지 UI 디자인",
+        detail: "위성지도 기반 메인 화면과 현황·강수·수질·유수소통 정보 화면 디자인",
+        imageGroups: [
+          {
+            label: "서브 페이지",
+            images: [
+              { src: waterSubStatus, caption: "현황정보 · PC" },
+              { src: waterSubStatusMobile, caption: "현황정보 · 모바일" },
+              { src: waterSubFlow, caption: "유수소통정보" },
+            ],
+          },
+        ],
+      },
+      {
+        area: "웹 퍼블리싱",
+        badge: "publishing",
+        title: "전체 페이지 HTML, CSS, jQuery 퍼블리싱",
+        detail: "정보량이 많은 대시보드 화면을 PC·모바일 화면에 맞게 재배치해 구현",
+      },
+      {
+        area: "데이터 시각화",
+        badge: "frontend",
+        title: "계측 데이터를 한눈에 읽히는 화면으로 구성",
+        detail: "교량 수위 단면도, 수위 기준선(관리·위험·저수위), 갑문·배수문 가동 상태 등을 그림과 색으로 표현",
+      },
+    ],
+    /* 개요 — 메인 페이지 (PC·모바일) */
+    finalDesign: {
+      images: [
+        { src: waterMain, alt: "경인아라뱃길 물관리 시스템 메인 페이지 (PC)", caption: "PC" },
+        { src: waterMainMobile, alt: "경인아라뱃길 물관리 시스템 메인 페이지 (모바일)", caption: "모바일", device: "mobile" },
+      ],
+      note: "* 제작 당시 시안 기준이며, 현재 사이트는 이후 운영 과정에서 일부 변경되었을 수 있습니다.",
+    },
+  },
+  {
+    id: "school-democracy-index",
+    name: "전남교육청",
+    logo: schoolLogo,
+    summary: "학교민주주의 지수",
+    roles: ["publishing", "design"],
+    contribution: { publishing: 100, design: 100 },
+    year: "2021",
+    period: "2021.04 - 2021.05",
+    description:
+      "전라남도교육청의 학교민주주의 지수 진단 사이트로, 학생·학부모·교직원이 온라인 설문에 참여하는 화면의 UI 디자인과 퍼블리싱을 담당했습니다.",
+    overviewNote:
+      "설문 시스템을 만들면서 표(table) 마크업을 깊이 다뤄 볼 수 있었습니다. 문항과 응답 척도가 많은 설문 표를 PC·모바일 반응형으로 구현하면서 특히 많이 배웠고, 큰 문제 없이 깔끔하게 마무리한 프로젝트입니다.",
+    stack: ["HTML", "CSS", "jQuery", "Photoshop", "Illustrator"],   // ❓ 실제로 쓴 기술 확인
+    features: [],
+    /* 개요에는 메인(PC·모바일)만, 서브·설문 화면은 핵심 역량으로 (IGC와 같은 구성) */
+    capabilities: [
+      {
+        area: "UI 디자인",
+        badge: "design",
+        title: "메인 · 지수 안내 · 설문 화면 UI 디자인",
+        detail: "응답자 유형(학생·학부모·교직원)별 진입 카드, 지수 영역 다이어그램, 설문 화면 디자인",
+        imageGroups: [
+          {
+            label: "서브 페이지",
+            images: [
+              { src: schoolSubIndexGuide, caption: "학교민주주의 지수 안내" },
+            ],
+          },
+          {
+            label: "설문 화면",
+            images: [
+              { src: schoolSurveyInfo, caption: "설문 안내 · 응답자 정보" },
+              { src: schoolSurveyQuestions, caption: "설문 문항 · PC" },
+              { src: schoolSurveyQuestionsMobile, caption: "설문 문항 · 모바일", device: "mobile" },
+            ],
+          },
+        ],
+      },
+      {
+        area: "웹 퍼블리싱",
+        badge: "publishing",
+        title: "전체 페이지 HTML, CSS, jQuery 퍼블리싱",
+        detail: "PC·모바일 화면 구현 — 모바일에서는 진입 카드를 세로로 쌓고 설문 표를 좁은 폭에 맞게 재배치",
+      },
+      {
+        area: "서비스 흐름 이해",
+        badge: "frontend",
+        title: "응답자 유형별 설문 참여 흐름 구성",
+        detail: "유형 선택 → 설문 안내 · 응답자 정보 → 5점 척도 문항 응답으로 이어지는 단계별 화면 구성",
+      },
+    ],
+    /* 개요 — 메인 페이지 (PC·모바일) */
+    finalDesign: {
+      images: [
+        { src: schoolMain, alt: "학교민주주의 지수 메인 페이지 (PC)", caption: "PC" },
+        { src: schoolMainMobile, alt: "학교민주주의 지수 메인 페이지 (모바일)", caption: "모바일", device: "mobile" },
+      ],
       note: "* 제작 당시 시안 기준이며, 현재 사이트는 이후 운영 과정에서 일부 변경되었을 수 있습니다.",
     },
   },
