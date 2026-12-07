@@ -157,6 +157,7 @@ export const projects = [
   },
   {
     id: "museum",
+    featuredOrder: 6,
     name: "박물관문화재단",
     logo:nmfLogo,
     summary: "리뉴얼/웹접근성",
@@ -167,7 +168,7 @@ export const projects = [
     year: "2025",
     period: "2024.12 - 2025.02",
     description: "국립박물관문화재단 홈페이지 메인 리뉴얼에서 디자인과 퍼블리싱을 맡아, 웹접근성 품질인증(WA 인증마크)을 획득했습니다.",
-    overviewNote: "인증 심사 기준에 맞춰 마크업을 구성해 2025년 8월 정보통신접근성 품질인증을 받았습니다.",
+    overviewNote: "인증 심사 기준에 맞춰 마크업을 구성했으며, 작업 완료 후 기관의 인증 심사 일정에 따라 2025년 8월 정보통신접근성 품질인증을 받았습니다.",
     stack: ["HTML", "CSS" , "jQuery","figma"],
     features: [],
     capabilities: [
@@ -218,7 +219,7 @@ export const projects = [
     contribution: { publishing: 100 ,design:100},
     year: "2023",
     period: "2023.05 - 2023.11",
-    description: "예술의전당 웹사이트 리뉴얼 프로젝트로, 메인 페이지의 UI 디자인 및 퍼블리싱과 공연 예매 페이지 운영 업무를 담당했습니다.",
+    description: "예술의전당 메인 리뉴얼 프로젝트로, 메인 페이지의 UI 디자인 및 퍼블리싱과 공연 예매 페이지 운영 업무를 담당했습니다.",
     overviewNote:"프로젝트 초기 와이어프레임 제안부터 디자인 시안 제작, 기관과의 디자인 방향 협의 및 피드백 반영까지 디자인 전반의 과정을 진행했습니다. 여러 차례의 디자인 협의와 조정을 거쳐 최종 시안을 확정했으며, 확정된 디자인을 바탕으로 PC·모바일 반응형 웹을 구현했습니다. 리뉴얼 전후로 공연 정보 및 예매 상태 업데이트 등 공연 예매 페이지 운영 업무를 병행했으며, 전시 홍보 포스터 제작도 함께 담당했습니다.",
     stack: ["HTML", "CSS", "jQuery","figma"],
     features: [],
@@ -293,7 +294,7 @@ export const projects = [
   },
   {
     id: "ice",
-    featuredOrder: 6,
+    featuredOrder: 4,
     name: "인천시교육청 학교지원단",
     logo: iceLogo,
     summary: "홈페이지 전체 리뉴얼",
@@ -301,8 +302,8 @@ export const projects = [
     contribution: { publishing: 100, design: 100 },
     year: "2023",
     period: "2023.09 - 2023.11",
-    description: "인천광역시교육청 학교지원단 홈페이지 리뉴얼 프로젝트로, 메인 및 주요 서브 페이지의 UI 디자인과 웹 퍼블리싱을 담당했습니다.",
-    overviewNote:"메인 디자인 시안 2종을 제안하고, Figma 인터랙티브 프로토타입을 제작해 기관 방문 발표를 진행했습니다. 최종 디자인을 바탕으로 PC·모바일 반응형 웹을 구현했습니다.",
+    description: "인천광역시교육청 학교지원단 홈페이지 리뉴얼 프로젝트로, 인력풀 신청 및 구인자마이페이지 등 시스템 전반의 UI 디자인과 웹 퍼블리싱을 담당했습니다.",
+    overviewNote:"Figma 인터랙티브 프로토타입을 제작해 기관 방문 발표를 진행했으며, 최종 디자인을 바탕으로 PC·모바일 반응형 웹을 구현했습니다.",
     stack: ["HTML", "CSS"],
     features: [],
     capabilities: [
@@ -362,32 +363,39 @@ export const projects = [
     certifications:[
       {type:"WA", year:"2021"},
       { type: "WA", year: "2023", renewal: true }],
-    roles: ["publishing", "design"],
-    contribution: { publishing: 100, design: 50 },
+    roles: ["publishing",],
+    contribution: { publishing: 30},
     year: "2023",
-    period: "2021 구축 · 2023 유지보수",
+    period: "2021 구축 · 2023 WA갱신",
     description:
-      "인천시 추정분담금 시스템을 2021년에 구축하며 웹접근성 품질인증(WA)을 받았고, 2023년 같은 시스템의 유지보수를 다시 맡아 인증을 갱신했습니다.",
-    stack: ["HTML", "CSS", "jQuery","photoshop"],
+      "인천시 추정분담금 시스템 구축 및 유지보수 프로젝트로, 구축 당시 모바일 반응형 퍼블리싱과 웹접근성 품질인증 심사 대응을 담당했습니다. ",
+    overviewNote:"2021년 최초 인증 획득에 이어 2023년 유지보수 과정에서 인증 갱신을 진행했으며, 매월 변경되는 주요 지표의 콘텐츠 수정도 담당했습니다.",
+      stack: ["HTML", "CSS", "jQuery","Indesign"],
     features: [],
     capabilities: [
       {
-        area: "구축",
+        area: "퍼블리싱",
         badge: "publishing",
-        title: "시스템 화면 디자인·퍼블리싱 (2021)",
-        detail: "추정분담금 시스템 화면 구축, WA 웹접근성 품질인증 획득",
+        title: "모바일 반응형 퍼블리싱 (2021)",
+        detail: "시스템 구축 당시 모바일 환경에 대응하는 반응형 화면 구현",
       },
       {
         area: "웹접근성",
         badge: "default",
-        title: "WA 웹접근성 품질인증 갱신 (2023)",
-        detail: "2021년 받은 인증을 유지보수 단계에서 갱신 — 심사 기준에 맞춰 화면 점검·수정",
+         title: "WA 웹접근성 품질인증 획득 및 갱신",
+        detail: "2021년 최초 인증 획득, 2023년 유지보수 단계에서 인증 갱신",
       },
       {
-        area: "실무 경험",
-        badge: "frontend",
-        title: "보안 환경 현장 작업",
-        detail: "보안 정책상 소스 반출이 제한돼 인천시청에서 직접 수정·반영",
+        area: "디자인",
+        badge: "design",
+        title: "월별 지표 및 콘텐츠 업데이트",
+        detail: "InDesign을 활용해 매월 변경되는 주요 지표 자료 편집 및 수정",
+  },
+      {
+       area: "실무 경험",
+       badge: "frontend",
+       title: "보안 환경 현장 작업",
+       detail: "소스 반출이 제한된 환경에서 인천시청에 상주하며 수정 및 반영",
       },
     ],
     /* 임시 이미지 — ice 프로젝트 것을 복사해 둔 것. 같은 파일 이름으로 덮어쓰면 된다 */
@@ -400,6 +408,7 @@ export const projects = [
   },
   {
     id: "incheon-water",
+    featuredOrder: 11,
     name: "인천시 상수도사업본부",
     logo: incheonWaterLogo,
     summary: "유지보수",
@@ -409,30 +418,30 @@ export const projects = [
     year: "2023",
     period: "2023.05 - 2023.07",
     description:
-      "인천시 상수도사업본부의 «우리집 수돗물» 서비스 유지보수에서 퍼블리싱을 맡았습니다.",
+      "인천시 상수도사업본부의 「우리집 수돗물」 서비스 유지보수 프로젝트로, HTML·CSS 및 jQuery 기반 화면과 기능 수정을 담당했습니다.",
     /* 상세 개요에만 덧붙는 문장 */
     overviewNote:
-      "데이터 반출이 어려운 사업이라 개발 과장 2명과 함께 현장에 출근하며 작업했습니다.",
+      "데이터 반출이 제한된 보안 환경에서 개발 과장 2명과 함께 현장에 상주하며 작업했습니다.",
     stack: ["HTML", "CSS", "jQuery"],
     features: [],
     capabilities: [
       {
         area: "퍼블리싱",
         badge: "publishing",
-        title: "«우리집 수돗물» 화면 유지보수",
-        detail: "HTML, CSS 화면 수정과 jQuery 기능 수정",
+        title: "운영 중인 서비스의 화면 및 기능 개선",
+        detail: "HTML·CSS 기반 기존 화면 수정,jQuery 기능 수정 및 오류 대응",
       },
       {
         area: "실무 경험",
         badge: "frontend",
-        title: "보안 환경 현장 상주",
-        detail: "데이터 반출이 제한돼 인천시 상수도사업본부로 출근하며 작업",
+        title: "공공기관 현장 상주 업무",
+        detail: "데이터 반출이 제한된 환경에서 직접 유지보수 수행,현장 작업 환경 및 보안 절차에 맞춰 업무 진행",
       },
       {
         area: "협업",
         badge: "default",
         title: "개발자와 현장 협업",
-        detail: "개발 과장 2명과 함께 상주하며 수정 사항 조율",
+        detail: "개발 과장 2명과 수정 사항 협의,화면 및 기능 변경 사항 조율",
       },
     ],
     /* 개요 화면 — 퍼블리싱한 실제 페이지. 모바일이 없으므로 PC만 꽉 차게 나온다.
@@ -445,8 +454,6 @@ export const projects = [
     id: "kosi",
     name: "중소기업벤처연구원",
     logo: kosiLogo,
-    /* 화면은 직접 만들지 않았으므로 finalDesign 없음 — 썸네일은 WA 공용 커버 */
-    thumbnail: waCover,
     summary: "웹접근성",
     certifications: [{ type: "WA", year: "" }],   // ❓ 인증 받은 연도
     roles: ["publishing"],                         // ❓ 퍼블리싱만 맞는지
@@ -465,9 +472,14 @@ export const projects = [
         detail: "",                                // ❓ 실제로 고친 항목 (대체 텍스트, 초점 순서, 명도 대비 등)
       },
     ],
+    /* 화면을 직접 만든 작업이 아니라 시안 대신 WA 공용 커버 — 개요 첫 장이라 카드 썸네일로도 쓰인다 */
+    finalDesign: {
+      images: [{ src: waCover, alt: "웹접근성 품질마크 획득 프로젝트 참여 확인", caption: "웹접근성 품질마크 획득" }],
+    },
   },
   {
     id: "ibio",
+    featuredOrder: 9,
     name: "인천테크노파크",
     logo: ibioLogo,
     summary: "아이바이오맵 구축",
@@ -477,10 +489,9 @@ export const projects = [
     year: "2023",
     period: "2023.02 - 2023.03",
     description:
-      "바이오 기업·인력 정보와 바이오 장비 대여 정보를 제공하는 인천테크노파크 아이바이오맵 구축 프로젝트입니다.",
+      "바이오 기업·인력 정보와 장비 대여 서비스를 제공하는 인천테크노파크 아이바이오맵 구축 프로젝트로 메인·소개 페이지를 제외한 서브 페이지 전체의 UI 디자인과 웹 퍼블리싱을 담당했습니다.",
     /* 상세 개요에만 덧붙는 문장 */
-    overviewNote:
-      "메인·소개 페이지를 제외한 서브 페이지 전체의 UI 디자인과 퍼블리싱을 담당했습니다. 짧은 제작 일정에 맞춰 2명이 화면을 분담하고, 각자 담당 화면의 디자인부터 퍼블리싱까지 진행했습니다. 이후 GitHub를 통해 작업물을 통합했으며, PM·개발팀·외주 개발사와 협업하고 발주처 현장 협의에도 참여했습니다.",
+    overviewNote:" 짧은 제작 일정에 맞춰 2명이 화면을 분담해 디자인과 퍼블리싱을 병렬로 진행했으며, GitHub로 작업물을 통합하고 PM·개발팀·외주 개발사 및 발주처와 협업했습니다.",
     stack: ["HTML", "CSS", "jQuery", "figma", "GitHub"],
     features: [],
     capabilities: [
@@ -488,19 +499,19 @@ export const projects = [
         area: "UI 디자인 · 퍼블리싱",
         badge: "design",
         title: "서브 페이지 전체 디자인 및 구현",
-        detail: "메인·소개 페이지를 제외한 서브 페이지 전체 디자인, 담당 화면의 UI 디자인부터 HTML, CSS 퍼블리싱까지 직접 수행",
+        detail: "메인페이지를 제외한 서브 페이지 전체 디자인, 담당 화면의 UI 디자인부터 HTML, CSS 퍼블리싱까지 직접 수행",
       },
       {
         area: "협업 및 버전 관리",
-        badge: "default",
-        title: "GitHub 기반 분업 및 작업물 통합",
-        detail: "2명이 화면별 담당 범위와 작업 일정을 나눠 병렬 작업 진행, 각자 디자인 및 퍼블리싱한 결과물을 GitHub를 통해 통합",
+  badge: "default",
+  title: "짧은 제작 일정에 맞춰 서브 페이지 디자인·퍼블리싱 진행",
+  detail: "GitHub를 활용해 작업물을 공유하고 통합"
       },
       {
         area: "실무 커뮤니케이션",
         badge: "frontend",
-        title: "발주처 및 개발 관계자 협의",
-        detail: "인천테크노파크 현장 협의 참여, PM·개발팀·외주 개발사와 일정 및 작업 범위 조율",
+        title: "개발팀 및 발주처 커뮤니케이션",
+        detail: "발주처 현장 미팅 참여 및 요구사항 조율",
       },
     ],
     /* 개요 — 담당한 서브 페이지 여러 장. 자리가 모자라면 다음 줄로 넘어간다 */
@@ -525,7 +536,7 @@ export const projects = [
     year: "2022",
     period: "2022.09 - 2022.12",
     description:
-      "인천글로벌캠퍼스 입주자를 위한 시설 대관 신청 및 사용료·관리비 납부 시스템 구축 프로젝트입니다.",
+      "인천글로벌캠퍼스 입주자를 위한 시설 대관 신청 및 사용료·관리비 납부 시스템 구축 프로젝트로 시스템 전반의 UI 디자인과 웹 퍼블리싱을 담당했습니다.",
     overviewNote:
       "시스템 전반의 UI 디자인과 웹 퍼블리싱을 담당했으며, 사내 개발자 2명, PM 1명과 협업했습니다. 메인 페이지 디자인 시안 2종을 제안하고 최종 시안으로 선정된 디자인을 구현했습니다. 또한 기관 요청에 따라 캠퍼스 일러스트를 직접 제작해 메인 배너에 적용했습니다.이후 하이브리드 앱으로 배포 범위가 확장되면서 앱 아이콘 등 앱 관련 디자인 작업도 함께 담당했습니다.",
     stack: ["HTML", "CSS", "jQuery", "figma"],   // ❓ figma 맞는지 확인
@@ -588,8 +599,6 @@ export const projects = [
     id: "incheon-seogu-facility",
     name: "인천 서구시설관리공단",
     logo: seoguFacilityLogo,
-    /* 화면을 새로 만든 작업이 아니라 finalDesign 없음 — 썸네일은 WA 공용 커버 */
-    thumbnail: waCover,
     summary: "웹접근성",
     certifications: [{ type: "WA", year: "2022" }],
     roles: ["publishing"],
@@ -608,6 +617,10 @@ export const projects = [
         detail: "",                                // ❓ 실제로 고친 항목 (대체 텍스트, 초점 순서, 명도 대비 등)
       },
     ],
+    /* 화면을 직접 만든 작업이 아니라 시안 대신 WA 공용 커버 — 개요 첫 장이라 카드 썸네일로도 쓰인다 */
+    finalDesign: {
+      images: [{ src: waCover, alt: "웹접근성 품질마크 획득 프로젝트 참여 확인", caption: "웹접근성 품질마크 획득" }],
+    },
   },
   {
     /* 보안 서약 — 시스템 이름(북한통합정보시스템)·기관명·로고는 공개 허락받음.
@@ -660,6 +673,7 @@ export const projects = [
   },
   {
     id: "goyang-culture",
+    featuredOrder: 7,
     name: "고양생활문화센터",
     logo: goyangLogo,
     summary: "홈페이지 전체 리뉴얼",
@@ -668,10 +682,10 @@ export const projects = [
     year: "2021",
     period: "2021.08 - 2021.11",
     description:
-      "고양문화재단이 운영하는 생활문화센터 3곳(아람·호수·어울림마당)의 홈페이지 전체 리뉴얼 프로젝트로, 전체 화면의 UI 디자인과 퍼블리싱을 담당했습니다.",
+      "고양문화재단이 운영하는 생활문화센터의 시설 대관 신청 및 대관료 결제 기능을 포함한 홈페이지 전체 리뉴얼 프로젝트입니다.",
     overviewNote:
-      "처음으로 맡은 전체 리뉴얼 프로젝트였고, 대관 신청과 대관료 결제 흐름을 처음 다뤄 본 프로젝트이기도 합니다. 사내 개발과장·개발대리와 함께 작업했으며, 디자인 완성도를 중요하게 여기는 발주처와 수시로 소통하며 시안을 다듬었습니다.",
-    stack: ["HTML", "CSS", "jQuery"],             // ❓ 실제로 쓴 기술 확인
+      "사내 개발자 2명과 협업하며 대관 신청부터 일정 선택, 대관료 산출 및 결제까지 이어지는 서비스 화면을 구현했습니다.",
+    stack: ["HTML", "CSS", "jQuery","Photoshop","Illustrator"],             // ❓ 실제로 쓴 기술 확인
     features: [],
     /* 개요에는 메인만, 서브 페이지 시안은 핵심 역량으로 (IGC와 같은 구성) */
     capabilities: [
@@ -701,14 +715,14 @@ export const projects = [
       {
         area: "서비스 흐름 이해",
         badge: "frontend",
-        title: "대관 신청부터 대관료 결제까지 단계별 화면 구성",
-        detail: "내규 동의 → 기본정보 → 일정 선택 → 신청 완료로 이어지는 4단계 흐름과 대관료 산출 화면 구현",
+        title: "대관 신청 및 결제 단계별 UI 구성",
+        detail: "내규 동의 → 기본정보 입력 → 일정 선택 → 신청 완료의 4단계 화면 구현,대관료 산출 및 결제 관련 화면 구성",
       },
       {
         area: "협업 및 커뮤니케이션",
         badge: "default",
-        title: "사내 개발자 2명과 협업, 발주처와 긴밀한 소통",
-        detail: "디자인을 중시하는 발주처의 피드백을 수시로 반영하며 시안 완성도를 높임",
+        title: "발주처와의 디자인 협의",
+        detail: "사내 개발자 2명과 협업, 발주처 피드백을 반영한 디자인 시안 수정 및 조율",
       },
     ],
     /* 개요 — 메인 페이지 */
@@ -719,6 +733,7 @@ export const projects = [
   },
    {
     id: "water-system",
+    featuredOrder: 8,
     name: "수자원공사",
     logo: waterLogo,
     summary: "아라뱃길 물관리시스템 구축",
@@ -835,11 +850,12 @@ export const projects = [
   },
   {
     id: "police-messenger",
+    featuredOrder: 10,
     /* 앱이라 세로 화면 — 똑소비처럼 카드 썸네일에 두 장을 나란히 */
     thumbnail: [policeNotice, policeSchedule],
     name: "경찰청",
     logo: policeLogo,
-    summary: "사내 메신저 앱 디자인",
+    summary: "사내 메신저 앱",
     roles: ["publishing", "design"],
     contribution: { publishing: 100, design: 100 },
     year: "2021",
