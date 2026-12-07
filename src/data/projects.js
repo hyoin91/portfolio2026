@@ -25,6 +25,11 @@ import iceDesignA from "../assets/images/projects/ice/designs/design-a.jpg";
 import iceDesignB from "../assets/images/projects/ice/designs/design-b.jpg";
 import iceDesignFinal from "../assets/images/projects/ice/designs/design-final.jpg";
 import iceDesignFinalMobile from "../assets/images/projects/ice/designs/design-final-mobile.jpg";
+import iceSubMypageRecruiter from "../assets/images/projects/ice/designs/sub-mypage-recruiter.jpg";
+import iceSubMypageRecruiterMobile from "../assets/images/projects/ice/designs/sub-mypage-recruiter-mobile.jpg";
+import iceSubMypageApplication from "../assets/images/projects/ice/designs/sub-mypage-application.jpg";
+import iceSubMypageAccount from "../assets/images/projects/ice/designs/sub-mypage-account.jpg";
+import iceSubPoolRegister from "../assets/images/projects/ice/designs/sub-pool-register.jpg";
 import iceLogo from "../assets/images/projects/ice/logo.svg";
 import estimateLogo from "../assets/images/projects/incheon-estimate/logo.svg";
 import estimateDesignFinal from "../assets/images/projects/incheon-estimate/designs/design-final.jpg";
@@ -69,6 +74,14 @@ import schoolSubIndexGuide from "../assets/images/projects/school/designs/sub-in
 import schoolSurveyInfo from "../assets/images/projects/school/designs/survey-info.jpg";
 import schoolSurveyQuestions from "../assets/images/projects/school/designs/survey-questions.jpg";
 import schoolSurveyQuestionsMobile from "../assets/images/projects/school/designs/survey-questions-mobile.jpg";
+import policeLogo from "../assets/images/projects/police-messenger/logo.svg";
+import policeLogin from "../assets/images/projects/police-messenger/designs/login.jpg";
+import policeNotice from "../assets/images/projects/police-messenger/designs/notice.jpg";
+import policeSchedule from "../assets/images/projects/police-messenger/designs/schedule.jpg";
+import policeChatList from "../assets/images/projects/police-messenger/designs/chat-list.jpg";
+import policeMembers from "../assets/images/projects/police-messenger/designs/members.jpg";
+import policeMyGroups from "../assets/images/projects/police-messenger/designs/my-groups.jpg";
+import policeOrgChart from "../assets/images/projects/police-messenger/designs/org-chart.jpg";
 import { getTroubleshootings } from "./troubleshootings/index.js";
 
 export const ROLE_LABELS={
@@ -283,12 +296,13 @@ export const projects = [
     featuredOrder: 6,
     name: "인천시교육청 학교지원단",
     logo: iceLogo,
-    summary: "리뉴얼",
+    summary: "홈페이지 전체 리뉴얼",
     roles: ["publishing", "design"],
     contribution: { publishing: 100, design: 100 },
     year: "2023",
     period: "2023.09 - 2023.11",
-    description: "인천광역시교육청 학교지원단 홈페이지 리뉴얼에서 메인 페이지 디자인과 퍼블리싱을 담당했습니다.",
+    description: "인천광역시교육청 학교지원단 홈페이지 리뉴얼 프로젝트로, 메인 및 주요 서브 페이지의 UI 디자인과 웹 퍼블리싱을 담당했습니다.",
+    overviewNote:"메인 디자인 시안 2종을 제안하고, Figma 인터랙티브 프로토타입을 제작해 기관 방문 발표를 진행했습니다. 최종 디자인을 바탕으로 PC·모바일 반응형 웹을 구현했습니다.",
     stack: ["HTML", "CSS"],
     features: [],
     capabilities: [
@@ -296,7 +310,7 @@ export const projects = [
         area: "디자인",
         badge: "design",
         title: "메인 페이지 리뉴얼 디자인",
-        detail: "디자인 시안 제안, 기관 피드백 반영",
+        detail: "메인 페이지 디자인 시안 2종 기획 및 제작, 클릭 인터랙션을 활용한 프로토타입 구현 및 기관 방문 발표를 통한 디자인 방향 및 시안 제안",
         imageGroups: [
           {
             label: "디자인 시안",
@@ -306,13 +320,29 @@ export const projects = [
               { src: iceDesignFinal, caption: "최종 시안" },
             ],
           },
+          {
+            label: "서브 페이지",
+            images: [
+              { src: iceSubPoolRegister, caption: "대체 인력풀 등록" },
+              { src: iceSubMypageApplication, caption: "마이페이지 · 지원서 작성" },
+              { src: iceSubMypageAccount, caption: "마이페이지 · 회원정보변경" },
+              { src: iceSubMypageRecruiter, caption: "구인자 마이페이지 · PC" },
+              { src: iceSubMypageRecruiterMobile, caption: "구인자 마이페이지 · 모바일", device: "mobile" },
+            ],
+          },
         ],
       },
       {
         area: "퍼블리싱",
         badge: "publishing",
         title: "PC·모바일 대응 퍼블리싱",
-        detail: "확정된 디자인을 HTML, CSS로 구현",
+        detail: "확정된 디자인을 HTML, CSS로 구현,PC·모바일 환경에 따른 화면 레이아웃 및 UI 대응",
+      },
+      {
+        area: "서비스 흐름 이해",
+        badge: "frontend",
+        title: "인력풀 신청과 사용자 유형별 마이페이지 구성",
+        detail: "인적사항·희망 직종·경력·첨부파일로 이어지는 긴 신청 폼, 구인자용 대시보드형 마이페이지(관심구직자·신청현황·게시글·1:1문의)와 지원자용 마이페이지(지원서 작성·회원정보변경) 구분 설계",
       },
     ],
     finalDesign: {
@@ -801,6 +831,58 @@ export const projects = [
         { src: schoolMainMobile, alt: "학교민주주의 지수 메인 페이지 (모바일)", caption: "모바일", device: "mobile" },
       ],
       note: "* 제작 당시 시안 기준이며, 현재 사이트는 이후 운영 과정에서 일부 변경되었을 수 있습니다.",
+    },
+  },
+  {
+    id: "police-messenger",
+    /* 앱이라 세로 화면 — 똑소비처럼 카드 썸네일에 두 장을 나란히 */
+    thumbnail: [policeNotice, policeSchedule],
+    name: "경찰청",
+    logo: policeLogo,
+    summary: "사내 메신저 앱 디자인",
+    roles: ["publishing", "design"],
+    contribution: { publishing: 100, design: 100 },
+    year: "2021",
+    period: "2021.04 - 2021.06",
+    description:
+      "경찰 내부 구성원이 사용하는 사내 메신저 앱 프로젝트로, 앱 전체 화면의 UI 디자인과 퍼블리싱을 담당했습니다.",
+    overviewNote:
+      "로그인부터 공지알림, 대화, 모임, 일정, 조직도까지 메신저 앱 전체 화면을 디자인하고 퍼블리싱해 프리랜서 개발자에게 전달했으며, 개발은 전달한 퍼블리싱 화면을 바탕으로 진행되었습니다. 내부 보안 시스템이라 완성된 실제 운영 화면은 확인하지 못했습니다.",
+    stack: ["HTML", "CSS", "Photoshop"],          // ❓ 실제로 쓴 기술 확인
+    features: [],
+    capabilities: [
+      {
+        area: "모바일 UI 디자인",
+        badge: "design",
+        title: "메신저 앱 전체 화면 UI 디자인",
+        detail: "하단 탭(공지알림·대화목록·대화·더보기) 구조를 기준으로 모임, 일정, 멤버, 조직도 등 앱 전체 화면 디자인",
+        imageGroups: [
+          {
+            label: "서브 화면",
+            images: [
+              { src: policeMyGroups, caption: "내 모임", device: "mobile" },
+              { src: policeChatList, caption: "대화", device: "mobile" },
+              { src: policeMembers, caption: "멤버", device: "mobile" },
+              { src: policeOrgChart, caption: "조직도", device: "mobile" },
+            ],
+          },
+        ],
+      },
+      {
+        area: "퍼블리싱",
+        badge: "publishing",
+        title: "앱 화면 퍼블리싱 및 개발 전달",
+        detail: "디자인한 화면을 퍼블리싱해 프리랜서 개발자에게 전달, 개발 작업의 기준 화면으로 사용",
+      },
+    ],
+    /* 개요 — 대표 화면 3장 (모두 모바일) */
+    finalDesign: {
+      images: [
+        { src: policeLogin, alt: "사내 메신저 로그인 화면", caption: "로그인", device: "mobile" },
+        { src: policeNotice, alt: "사내 메신저 공지알림 화면", caption: "공지알림", device: "mobile" },
+        { src: policeSchedule, alt: "사내 메신저 일정 화면", caption: "일정", device: "mobile" },
+      ],
+      note: "* 디자인 시안 기준이며, 보안상 실제 운영 화면은 확인하지 못했습니다.",
     },
   },
 ];
