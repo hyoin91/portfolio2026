@@ -15,6 +15,8 @@ import sacDesignA from "../assets/images/projects/sac/designs/design-a.jpg";
 import sacDesignB from "../assets/images/projects/sac/designs/design-b.png";
 import sacDesignFinal from "../assets/images/projects/sac/designs/design-final.jpg";
 import sacDesignFinalMobile from "../assets/images/projects/sac/designs/design-final-mobile.jpg";
+import sacPosterExhibition from "../assets/images/projects/sac/designs/poster-exhibition.jpg";
+import sacPosterClass from "../assets/images/projects/sac/designs/poster-class.jpg";
 import nmfLogo from "../assets/images/projects/nmf/logo.svg";
 import nmfDesignFinal from "../assets/images/projects/nmf/designs/design-final.jpg";
 import nmfDesignFinalMobile from "../assets/images/projects/nmf/designs/design-final-mobile.jpg";
@@ -202,9 +204,9 @@ export const projects = [
     roles: ["publishing","design"],
     contribution: { publishing: 100 ,design:100},
     year: "2023",
-    period: "2023.08 - 2023.11",
-    description: "예술의전당 웹사이트 리뉴얼 프로젝트로, 메인 페이지의 디자인 및 퍼블리싱과 공연 예매 페이지 운영 업무를 담당했습니다.",
-    overviewNote:"",
+    period: "2023.05 - 2023.11",
+    description: "예술의전당 웹사이트 리뉴얼 프로젝트로, 메인 페이지의 UI 디자인 및 퍼블리싱과 공연 예매 페이지 운영 업무를 담당했습니다.",
+    overviewNote:"프로젝트 초기 와이어프레임 제안부터 디자인 시안 제작, 기관과의 디자인 방향 협의 및 피드백 반영까지 디자인 전반의 과정을 진행했습니다. 여러 차례의 디자인 협의와 조정을 거쳐 최종 시안을 확정했으며, 확정된 디자인을 바탕으로 PC·모바일 반응형 웹을 구현했습니다. 리뉴얼 전후로 공연 정보 및 예매 상태 업데이트 등 공연 예매 페이지 운영 업무를 병행했으며, 전시 홍보 포스터 제작도 함께 담당했습니다.",
     stack: ["HTML", "CSS", "jQuery","figma"],
     features: [],
     /* 핵심 역량 — 디자인·퍼블리싱 프로젝트용. 영역마다 title(무엇을) 한 줄 + detail(세부) 한 줄.
@@ -217,7 +219,7 @@ export const projects = [
         area: "디자인",
         badge: "design",
         title: "레이아웃 기획 및 시각적 구성",
-        detail: "와이어프레임 제안, 디자인 시안 제작, 기관 피드백 반영",
+        detail: "메인 페이지 와이어프레임 제안 및 구성, A·B·C안 등 디자인 방향별 시안 제작, 기관과의 지속적인 디자인 협의 및 피드백 반영, 최종 디자인 시안 확정 및 화면 구현 방향 조율",
         imageGroups: [
           {
             label: "와이어프레임",
@@ -241,13 +243,29 @@ export const projects = [
         area: "퍼블리싱",
         badge: "publishing",
         title: "반응형 웹 구현",
-        detail: "HTML, CSS, jQuery 기반 PC·모바일 대응",
+        detail: "HTML·CSS·jQuery 기반 메인 페이지 퍼블리싱,PC·모바일 화면별 레이아웃 및 UI 구현,디자인 시안에 맞춘 웹 화면 구현",
+      },
+      {
+        area: "그래픽 디자인",
+        badge: "design",
+        title: "전시 홍보 포스터 및 연계 강좌 모집 포스터 제작",
+        detail: "운영 기간 중 «라울 뒤피: 색채의 선율» 전시 메인 포스터(당시 사이트 메인에 크게 노출)와 전시 연계 원데이 클래스 수강생 모집 포스터 제작",
+        imageGroups: [
+          {
+            label: "포스터",
+            crop: false,   // 포스터는 한 장 전체가 작품이라 자르지 않는다
+            images: [
+              { src: sacPosterExhibition, caption: "전시 메인 포스터" },
+              { src: sacPosterClass, caption: "전시 연계 원데이 클래스" },
+            ],
+          },
+        ],
       },
       {
         area: "실무 경험",
         badge: "frontend",
         title: "기관 협업 및 운영 유지보수",
-        detail: "클라이언트 피드백 반영, 공연 정보 및 예매 상태 업데이트",
+        detail: "공연 정보 및 예매 상태 업데이트,운영 과정에서 발생하는 콘텐츠 변경 및 화면 관리,기관 요청 사항 및 운영 피드백 반영",
       },
     ],
     /* 개요 이미지 — images는 몇 장이든 되고, 폭 고정·높이는 비율대로, 모바일은 device: "mobile".
@@ -479,7 +497,7 @@ export const projects = [
     description:
       "인천글로벌캠퍼스 입주자를 위한 시설 대관 신청 및 사용료·관리비 납부 시스템 구축 프로젝트입니다.",
     overviewNote:
-      "전체 화면의 UI 디자인과 퍼블리싱을 담당했으며, 사내 개발자 2명, PM 1명과 협업했습니다. 메인 디자인 시안 2종을 제안해 최종 1안이 선정되었으며, 기관 요청에 따라 캠퍼스 일러스트를 직접 제작해 메인 배너에 적용했습니다. 이후 하이브리드 앱으로도 배포되면서 앱 아이콘 등 앱 관련 디자인 작업까지 담당했습니다.",
+      "시스템 전반의 UI 디자인과 웹 퍼블리싱을 담당했으며, 사내 개발자 2명, PM 1명과 협업했습니다. 메인 페이지 디자인 시안 2종을 제안하고 최종 시안으로 선정된 디자인을 구현했습니다. 또한 기관 요청에 따라 캠퍼스 일러스트를 직접 제작해 메인 배너에 적용했습니다.이후 하이브리드 앱으로 배포 범위가 확장되면서 앱 아이콘 등 앱 관련 디자인 작업도 함께 담당했습니다.",
     stack: ["HTML", "CSS", "jQuery", "figma"],   // ❓ figma 맞는지 확인
     features: [],
     /* 서브 화면이 많아서 개요에는 메인만, 나머지 시안은 핵심 역량으로 */
@@ -488,7 +506,7 @@ export const projects = [
         area: "UI 디자인",
         badge: "design",
         title: "메인 및 서브 페이지 전체 UI 디자인",
-        detail: "메인 시안 2종 제안 및 최종 1안 선정, 캠퍼스 일러스트 직접 제작 및 메인 배너 적용",
+        detail: "메인 페이지 디자인 시안 2종 제안 및 최종안 선정, 캠퍼스 일러스트 직접 제작 및 메인 배너 적용",
         imageGroups: [
           {
             label: "메인 시안",
@@ -515,7 +533,7 @@ export const projects = [
         detail: "PC·모바일 반응형 화면 구현, 하이브리드 앱 환경을 고려한 화면 구현",
       },
       {
-        area: "서비스 흐름 이해",
+        area: "시설 대관부터 납부까지의 사용자 흐름 구현",
         badge: "frontend",
         title: "시설 선택부터 일정 선택, 신청서 작성까지 대관 신청 단계별 화면 구성",
         detail: "사용료·관리비 납부가 연결되는 서비스 흐름을 고려한 UI 구현",
@@ -524,7 +542,7 @@ export const projects = [
         area: "협업 및 업무 확장",
         badge: "default",
         title: "사내 개발자 2명, PM 1명과 협업",
-        detail: "하이브리드 앱 배포에 따른 앱 아이콘 등 추가 디자인 작업",
+        detail: "하이브리드 앱 배포에 따른 앱 아이콘 등 추가 디자인 작업 담당",
       },
     ],
     /* 개요 — 선정된 메인 1안 (PC·모바일) */
@@ -574,9 +592,9 @@ export const projects = [
     year: "2022",
     period: "2021.10 - 2022.03",
     description:
-      "국군방첩사령부(당시 군사안보지원사령부)의 북한통합정보시스템 구축 프로젝트로, 전체 화면의 UI 디자인과 퍼블리싱을 담당했습니다.",
+      "국군방첩사령부(당시 군사안보지원사령부)의 북한통합정보시스템 구축 프로젝트로, 시스템 전반의 UI 디자인과 웹 퍼블리싱을 담당했습니다.",
     overviewNote:
-      "장기간 발주처에 상주하며 PM·PL·담당 주무관과 매일 소통하고 일간·주간 보고 체계에 맞춰 작업했습니다. 서버·연계 프로그램을 맡은 다른 회사 담당자들과도 협업한 대규모 프로젝트였으며, 구축 이후 유지보수도 현장 서버실에서 직접 진행했습니다. 보안 서약에 따라 화면은 공개하지 않습니다.",
+      "장기간 발주처에 상주하며 PM·PL·담당 주무관과 긴밀하게 소통하고, 일간·주간 보고 체계에 맞춰 업무를 수행했습니다. 서버 및 연계 프로그램을 담당한 타사 개발 인력과도 협업하며 화면 구현을 진행했습니다.시스템 구축 완료 후에도 현장 서버실에서 직접 유지보수를 수행했습니다. 보안 서약에 따라 프로젝트 화면은 공개하지 않습니다.",
     stack: ["HTML", "CSS", "jQuery"],             // ❓ 실제로 쓴 기술 확인
     features: [],
     capabilities: [
@@ -584,13 +602,13 @@ export const projects = [
         area: "UI 디자인 · 퍼블리싱",
         badge: "design",
         title: "시스템 전체 화면 디자인 및 구현",
-        detail: "전체 화면의 UI 디자인부터 HTML, CSS 퍼블리싱까지 직접 수행",
+        detail: "시스템 전체 화면의 UI 디자인 및 HTML·CSS 퍼블리싱 직접 수행, 화면 구성과 디자인부터 실제 웹 구현까지 담당",
       },
       {
         area: "협업 및 보고",
         badge: "default",
-        title: "상주 환경에서의 체계적인 협업",
-        detail: "PM·PL·담당 주무관과 매일 소통, 일간·주간 보고 체계에 맞춘 일정 관리",
+        title: "발주처 상주 환경에서의 실무 커뮤니케이션",
+        detail: "PM·PL·담당 주무관과 일일 업무 협의 및 진행 상황 공유, 일간·주간 보고 체계에 따른 업무 진행 및 일정 관리",
       },
       {
         area: "다자간 커뮤니케이션",
@@ -599,10 +617,10 @@ export const projects = [
         detail: "서버·연계 프로그램을 맡은 다른 회사 담당자들과 협의하며 화면 구현",
       },
       {
-        area: "유지보수",
+        area: "구축 이후 현장 유지보수 수행",
         badge: "publishing",
         title: "보안 환경에서의 현장 유지보수",
-        detail: "구축 이후 발주처 서버실에서 직접 유지보수 작업 진행",
+        detail: "시스템 구축 완료 후 발주처 현장 서버실에서 직접 유지보수 수행, 운영 환경에서 발생하는 화면 관련 수정 및 개선 업무 담당",
       },
     ],
     /* 화면 대신 «보안상 비공개» 안내 이미지 — 개요 첫 장이라 카드 썸네일로도 쓰인다 */
