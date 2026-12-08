@@ -83,7 +83,6 @@ function ProjectDetail() {
             </Wrap>
           </Column>
                     <OverviewTop $gap={6}>
-            {/* qr 키가 있는 프로젝트만. 값이 null이면 자리만 잡아 둔다 */}
          
              {project.introImages?.length > 0 && (
               <Intro>
@@ -97,19 +96,28 @@ function ProjectDetail() {
                 ))}
               </Intro>
             )}
-               {project.qr !== undefined && (
-              <QrBox $gap={2}>
-                {project.qr ? (
-                  <QrImg src={project.qr} alt={`${project.name} QR 코드`} />
-                ) : (
-                  <QrPlaceholder>
-                    <Text size="caption" color="text-tertiary">QR 준비 중</Text>
-                  </QrPlaceholder>
-                )}
-                <Text size="caption" color="text-secondary">
-                  {project.qrCaption ?? "모바일에서 열기"}
-                </Text>
-              </QrBox>
+            {project.qrs?.length > 0 &&(
+              <QrList $gap={5}>
+                {project.qrs.map((qr)=>(
+                   <QrBox 
+                   key={qr.label}
+                   href={qr.href} 
+                   target="_blank" 
+                   rel="noreferrer"
+                   >
+                    <Text size="note" weight="semibold">
+                        {qr.label}
+                        </Text>
+                      <QrImg
+                        src={qr.src} 
+                        alt={`${qr.label} QR 코드`}
+                      />  
+                        <Text size="caption" color="text-tertiary">
+                          {qr.caption}
+                        </Text>
+                   </QrBox>
+                ))}
+              </QrList>
             )}
           </OverviewTop>
 
@@ -201,20 +209,29 @@ const OverviewTop = styled(Row)`
   align-items: flex-start;
 `;
 
-/* QR — 오른쪽 끝에 붙인다. 이미 휴대폰으로 보는 사람에겐 필요 없으니 좁은 화면에선 숨긴다 */
-const QrBox = styled(Column)`
+/* QR 묶음 — 오른쪽 끝에 붙인다. 휴대폰에선 QR을 찍을 수 없으니 숨김 */
+const QrList = styled(Row)`
   flex: 0 0 auto;
   margin-left: auto;
-  align-items: center;
 
   ${media.maxSm} {
     display: none;
   }
 `;
 
+/* QR 한 칸 — 이미지  제목  설명. a 태그라 클릭해도 이동한다 */
+const QrBox = styled.a`
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-1);
+  color: inherit;
+  text-decoration: none;
+`;
+
 const QrImg = styled.img`
-  width: 120px;
-  height: 120px;
+  width: 100px;
+  height: 100px;
   border-radius: var(--border-radius-sm);
   border: 1px solid var(--color-border-default);
 `;

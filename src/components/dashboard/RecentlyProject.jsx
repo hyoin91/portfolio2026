@@ -8,7 +8,7 @@ function RecentlyProject(){
 
     return(
         <Section 
-            title="Recent Projects" 
+            title="Projects" 
             moreTo="/projects"
         >
             <Column $gap={2}>

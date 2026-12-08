@@ -1,4 +1,9 @@
 /* 이미지는 문자열 경로가 아니라 import로 가져온다 — Vite가 해시 붙은 실제 경로로 바꿔준다 */
+import zikguLogo from "../assets/images/projects/zikgu/logo.svg";
+import zikgu1 from "../assets/images/projects/zikgu/1.jpg";
+import zikgu2 from "../assets/images/projects/zikgu/2.jpg";
+import zikguQrApp from "../assets/images/projects/zikgu/qr-app.svg";
+import zikguQrWeb from "../assets/images/projects/zikgu/qr-web.svg";
 import ddoksobiIntroLeft from "../assets/images/projects/ddoksobi/intro/intro-left.jpg";
 import ddoksobiIntroRight from "../assets/images/projects/ddoksobi/intro/intro-right.jpg";
 import ddoksobiPriceGraph from "../assets/images/projects/ddoksobi/features/price-graph.jpg";
@@ -6,6 +11,8 @@ import ddoksobiAlertSetting from "../assets/images/projects/ddoksobi/features/al
 import ddoksobiWishlistFolder from "../assets/images/projects/ddoksobi/features/wishlist-folder.jpg";
 import ddoksobiThumbPriceGraph from "../assets/images/projects/ddoksobi/thumbnails/price-graph.jpg";
 import ddoksobiThumbWishlist from "../assets/images/projects/ddoksobi/thumbnails/wishlist-folder.jpg";
+import ddoksobiQrApp from "../assets/images/projects/ddoksobi/qr-app.svg";
+import ddoksobiQrWeb from "../assets/images/projects/ddoksobi/qr-web.svg";
 import ddoksobiLogo from "../assets/images/projects/ddoksobi/logo.png";
 import sacLogo from "../assets/images/projects/sac/logo.svg";
 import sacWireframeA from "../assets/images/projects/sac/wireframes/wireframe-a.png";
@@ -82,6 +89,9 @@ import policeChatList from "../assets/images/projects/police-messenger/designs/c
 import policeMembers from "../assets/images/projects/police-messenger/designs/members.jpg";
 import policeMyGroups from "../assets/images/projects/police-messenger/designs/my-groups.jpg";
 import policeOrgChart from "../assets/images/projects/police-messenger/designs/org-chart.jpg";
+import inuMainA from "../assets/images/projects/inu-proposal/designs/main-a.jpg";
+import inuMainB from "../assets/images/projects/inu-proposal/designs/main-b.jpg";
+import inuMainBMobile from "../assets/images/projects/inu-proposal/designs/main-b-mobile.jpg";
 import { getTroubleshootings } from "./troubleshootings/index.js";
 
 export const ROLE_LABELS={
@@ -104,15 +114,28 @@ export const projects = [
     year: "2026",
     period: "2026.08 - 2026.11",
     description:
-      "상품의 최저가 알림과 찜 관리를 제공하는 React 기반 소비 관리 서비스입니다.",
+      "상품의 최저가 알림과 찜 관리를 제공하는 React 기반 소비 관리 서비스입니다. ",
     /* 상세 개요에만 덧붙는 문장 — description은 메인 Featured Project 카드와 같이 쓰므로 짧게 유지 */
     overviewNote:
-      "앱이 웹을 WebView로 띄우는 하이브리드 구조의 2인 프로젝트로, 웹의 디자인부터 프론트엔드 개발까지 맡았습니다.",
+      "앱과 웹이 연동되는 하이브리드 구조의 2인 프로젝트로, 웹 UI 디자인부터 프론트엔드 개발까지 전반을 담당했습니다.",
     stack: ["React", "styled-components", "Vite", "Design Tokens"],
-    /* 개요 오른쪽 QR. null이면 «QR 준비 중» 자리만 잡고, 키가 아예 없으면 안 나온다.
-      준비되면 이미지를 import해서 qr: ddoksobiQr 처럼 넣는다 */
-    qr: null,
-    qrCaption: "모바일에서 열기",
+    /* 개요 오른쪽 QR — 여러 개면 나란히. 없는 프로젝트는 키를 아예 안 적는다.
+       href는 QR을 찍지 않고 클릭해도 같은 곳으로 가게 하는 링크 */
+    qrs: [
+     
+      {
+        src: ddoksobiQrWeb,
+        href: "https://ddoksobi.co.kr",
+        label: "웹에서 체험하기",
+        caption: "설치 없이 바로 체험",
+      },
+       {
+        src: ddoksobiQrApp,
+        href: "https://play.google.com/store/apps/details?id=com.smhi.sobisobiapp",
+        label: "앱 설치하기",
+        caption: "Google Play 다운로드",
+      },
+    ],
     /* 개요 이미지 — 한 장을 좌우로 나눈 그림이라 순서대로 틈 없이 붙인다.
      없으면 개요가 글만 나온다 */
     introImages: [ddoksobiThumbPriceGraph, ddoksobiThumbWishlist, ddoksobiIntroLeft, ddoksobiIntroRight],
@@ -125,7 +148,7 @@ export const projects = [
       {
         title: "할인율 조건으로 최저가 알림 받기",
         summary: "상품마다 할인율·재입고·최저가 알림을 켜고 끈다",
-        points: ["5% 단위 슬라이더로 할인율 설정", "낙관적 업데이트로 누르는 즉시 반영"],
+        points: ["5% 단위 슬라이더로 할인율 설정", "낙관적 업데이트로 서버 응답을 기다리지 않고 UI에 즉시 반영"],
         icon: "alert",
         image: ddoksobiAlertSetting,
         date: "2026-10-19",
@@ -133,7 +156,7 @@ export const projects = [
       {
         title: "드래그 앤 드롭으로 찜 상품 폴더 정리",
         summary: "찜한 상품을 폴더로 묶고 끌어서 정리한다",
-        points: ["놓일 위치를 미리 표시", "삭제는 5초 뒤 서버에 반영 — 그 사이 되돌리기(Undo)"],
+        points: ["상품이 이동할 위치를 미리 표시", "삭제 후 5초간 되돌리기(Undo) 제공"],
         icon: "organize",
         image: ddoksobiWishlistFolder,
         date: "2026-10-19",
@@ -141,7 +164,7 @@ export const projects = [
       {
         title: "기간별 가격 변동 그래프",
         summary: "1·2·3개월 가격 흐름과 최고·평균·최저가를 본다",
-        points: ["빈 날짜를 채워 실제 흐름대로 표시", "작은 변동이 과장되지 않게 세로축 보정"],
+        points: ["빈 날짜를 채워 실제 흐름대로 표시", "가격 변동을 직관적으로 볼 수 있도록 세로축 보정"],
         icon: "chart",
         image: ddoksobiPriceGraph,
         date: "2026-10-19",
@@ -155,9 +178,55 @@ export const projects = [
       },
     ],
   },
+   {
+    id: "zikguu",
+    featuredOrder: 2,
+    /* 앱이라 세로 화면 — 카드 썸네일에 두 장을 나란히 */
+    thumbnail: [zikgu1, zikgu2],
+    name: "찍구",
+    summary: "최저가 알림 서비스",
+    roles: ["frontend", "publishing", "design"],
+    /* 역할별 기여도(%) — 숫자로 저장하고 화면에서 "%"를 붙인다.
+       키는 roles와 같은 소문자 코드여야 ROLE_LABELS가 맞물린다 */
+    contribution: { frontend: 100, publishing: 100, design: 100 },
+    year: "2026",
+    period: "2026.08 - 진행중",
+    description:
+      "상품의 최저가 알림과 찜 관리를 제공하는 React 기반 소비 관리 서비스입니다. ",
+    /* 상세 개요에만 덧붙는 문장 — description은 메인 Featured Project 카드와 같이 쓰므로 짧게 유지 */
+    overviewNote:
+      "앱과 웹이 연동되는 하이브리드 구조의 2인 프로젝트로, 웹 UI 디자인부터 프론트엔드 개발까지 전반을 담당했습니다.",
+    stack: ["React", "styled-components", "Vite", "Design Tokens"],
+    /* 개요 오른쪽 QR — 여러 개면 나란히. 없는 프로젝트는 키를 아예 안 적는다.
+       href는 QR을 찍지 않고 클릭해도 같은 곳으로 가게 하는 링크 */
+    qrs: [
+      {
+        src: zikguQrWeb,
+        href: "https://zikgu.app/",
+        label: "웹에서 체험하기",
+        caption: "설치 없이 바로 체험",
+      },
+      {
+        src: zikguQrApp,
+        href: "https://play.google.com/store/apps/details?id=app.zikgu",
+        label: "앱 설치하기",
+        caption: "Google Play 다운로드",
+      },
+    ],
+    /* 개요 이미지 — 한 장을 좌우로 나눈 그림이라 순서대로 틈 없이 붙인다.
+     없으면 개요가 글만 나온다 */
+    introImages: [zikgu1, zikgu2,],
+    /* 목록(Latest Updates·Recently Project) 앞에 붙는 작은 로고. 없으면 색 네모 */
+    logo: zikguLogo,
+    /* title = 대시보드·상세 공통 제목
+       summary = 상세 카드의 한 줄 요약(«뭔지») / points = 구현 포인트 2개(«어떻게», 짧게)
+       date = 포트폴리오에 올린 날(YYYY-MM-DD) — Latest Updates 가 이 값으로 정렬한다 */
+    /* 찍구 기능 정리 전까지 비워 둔다 — 똑소비 것을 두면 Latest Updates에 중복으로 뜬다 */
+    features: [],
+  },
   {
     id: "museum",
-    featuredOrder: 6,
+    featuredOrder: 7,
     name: "박물관문화재단",
     logo:nmfLogo,
     summary: "리뉴얼/웹접근성",
@@ -205,13 +274,14 @@ export const projects = [
       images: [
         { src: nmfDesignFinal, alt: "박물관문화재단 메인 페이지 최종 디자인 시안 (PC)", caption: "PC" },
         { src: nmfDesignFinalMobile, alt: "박물관문화재단 메인 페이지 최종 디자인 시안 (모바일)", caption: "모바일", device: "mobile" },
+        { src: waCover, alt: "웹접근성 품질마크 획득 프로젝트 참여 확인", caption: "웹접근성 품질마크 획득" },
       ],
       note: "* 제작 당시 시안 기준이며, 현재 사이트는 이후 운영 과정에서 일부 변경되었습니다.",
     },
   },
   {
     id: "sac",
-    featuredOrder: 5,
+    featuredOrder: 6,
     name: "예술의전당",
     logo: sacLogo,
     summary: "리뉴얼",
@@ -294,7 +364,7 @@ export const projects = [
   },
   {
     id: "ice",
-    featuredOrder: 4,
+    featuredOrder: 5,
     name: "인천시교육청 학교지원단",
     logo: iceLogo,
     summary: "홈페이지 전체 리뉴얼",
@@ -356,6 +426,7 @@ export const projects = [
   {
     /* 같은 시스템을 2021 구축 → 2023 유지보수·WA 갱신으로 두 번 맡음 — 프로젝트 하나로 묶는다 */
     id: "incheon-estimate",
+    featuredOrder: 11,
     name: "인천시 추정분담금 시스템",
     logo: estimateLogo,
     summary: "구축/유지보수/웹접근성",
@@ -403,12 +474,13 @@ export const projects = [
       images: [
         { src: estimateDesignFinal, alt: "인천시 추정분담금 시스템 화면 (PC)", caption: "PC" },
         { src: estimateDesignFinalMobile, alt: "인천시 추정분담금 시스템 화면 (모바일)", caption: "모바일", device: "mobile" },
+        { src: waCover, alt: "웹접근성 품질마크 획득 프로젝트 참여 확인", caption: "웹접근성 품질마크 획득" },
       ],
     },
   },
   {
     id: "incheon-water",
-    featuredOrder: 11,
+    featuredOrder: 13,
     name: "인천시 상수도사업본부",
     logo: incheonWaterLogo,
     summary: "유지보수",
@@ -479,7 +551,7 @@ export const projects = [
   },
   {
     id: "ibio",
-    featuredOrder: 9,
+    featuredOrder: 10,
     name: "인천테크노파크",
     logo: ibioLogo,
     summary: "아이바이오맵 구축",
@@ -527,7 +599,7 @@ export const projects = [
   },
   {
     id: "igc",
-    featuredOrder: 2,
+    featuredOrder: 3,
     name: "인천글로벌 캠퍼스",
     logo: igcLogo,
     summary: "입주자관리시스템 구축",
@@ -626,7 +698,7 @@ export const projects = [
     /* 보안 서약 — 시스템 이름(북한통합정보시스템)·기관명·로고는 공개 허락받음.
        화면 캡처는 쓰지 않는다. 기관명은 현재 이름 + (당시 이름) — 2022.11에 국군방첩사령부로 개칭 */
     id: "integrated-info-system",
-    featuredOrder: 3,
+    featuredOrder: 4,
     name: "군사안보지원사령부",
     logo: dccLogo,
     summary: "북한통합정보시스템 구축/유지보수",
@@ -673,7 +745,7 @@ export const projects = [
   },
   {
     id: "goyang-culture",
-    featuredOrder: 7,
+    featuredOrder: 8,
     name: "고양생활문화센터",
     logo: goyangLogo,
     summary: "홈페이지 전체 리뉴얼",
@@ -733,7 +805,7 @@ export const projects = [
   },
    {
     id: "water-system",
-    featuredOrder: 8,
+    featuredOrder: 9,
     name: "수자원공사",
     logo: waterLogo,
     summary: "아라뱃길 물관리시스템 구축",
@@ -850,7 +922,7 @@ export const projects = [
   },
   {
     id: "police-messenger",
-    featuredOrder: 10,
+    featuredOrder: 12,
     /* 앱이라 세로 화면 — 똑소비처럼 카드 썸네일에 두 장을 나란히 */
     thumbnail: [policeNotice, policeSchedule],
     name: "경찰청",
@@ -901,6 +973,50 @@ export const projects = [
       note: "* 디자인 시안 기준이며, 보안상 실제 운영 화면은 확인하지 못했습니다.",
     },
   },
+  {
+    /* 제안 시안 — 수주하지 못한 제안용 디자인. proposal: true면
+       목록 맨 뒤에 붙고 «제안 시안» 태그가 달리며, 대시보드 집계·최근 목록에서 빠진다 */
+    id: "inu-proposal",
+    proposal: true,
+    name: "인천대학교",
+    summary: "홈페이지 리뉴얼 제안 시안",
+    roles: ["design"],
+    contribution: { design: 100 },
+    year: "2023",                                // ❓ 제작 연도 확인
+    period: "2023",                              // ❓ 예: "2023.01"
+    description:
+      "인천대학교 홈페이지 리뉴얼 사업 수주와 제안서 제출을 위해 제작한 메인 페이지 디자인 시안입니다.",
+    overviewNote:
+      "정보량이 많은 대학 메인 페이지를 방향이 다른 PC 시안 2종으로 제안하고, 그중 B안은 모바일 시안까지 함께 제작했습니다.",
+    stack: ["Photoshop"],                        // ❓ 실제로 쓴 툴 확인
+    features: [],
+    capabilities: [
+      {
+        area: "UI 디자인",
+        badge: "design",
+        title: "메인 페이지 PC 시안 2종 및 모바일 시안 제작",
+        detail: "A안은 우측 이용자별 맞춤메뉴 패널, B안은 와이드 메인 비주얼과 우측 퀵메뉴 중심으로 구성. 뉴스·공지·학사일정 등 정보를 카드형 레이아웃으로 정리",
+        imageGroups: [
+          {
+            label: "메인 시안",
+            images: [
+              { src: inuMainA, caption: "A안 · PC" },
+              { src: inuMainB, caption: "B안 · PC" },
+              { src: inuMainBMobile, caption: "B안 · 모바일", device: "mobile" },
+            ],
+          },
+        ],
+      },
+    ],
+    /* 개요 — B안 (PC·모바일) */
+    finalDesign: {
+      images: [
+        { src: inuMainB, alt: "인천대학교 홈페이지 리뉴얼 제안 시안 B안 (PC)", caption: "B안 · PC" },
+        { src: inuMainBMobile, alt: "인천대학교 홈페이지 리뉴얼 제안 시안 B안 (모바일)", caption: "B안 · 모바일", device: "mobile" },
+      ],
+      note: "* 사업 수주 및 제안서 제출을 위해 제작한 디자인 시안으로, 실제 사이트에는 적용되지 않았습니다.",
+    },
+  },
 ];
 /* id로 하나 찾기 — ProjectDetail이 사용 */
 export function getProject(id){
@@ -908,7 +1024,7 @@ export function getProject(id){
 }
 /* 최근 프로젝트 N개 — RecentlyProject가 사용 */
 export function getRecentProjects (count = 4){
-    return projects.slice( 0, count);
+    return projects.filter((project)=>!project.proposal).slice(0,count);
 }
 /* 최근 올린 것 N개 — LatestUpdates가 사용.
    Key Features 와 트러블슈팅에 붙인 date 를 모아 최신순으로 뽑는다.
@@ -948,7 +1064,7 @@ export function getLatestUpdates(count = 4) {
 export function getRoleStats(){
   const counts={};
 
-  projects.forEach((project)=>{
+  projects.filter((project)=>!project.proposal).forEach((project)=>{
     project.roles.forEach((role)=>{
       counts[role] = (counts[role] ?? 0) +1
     });

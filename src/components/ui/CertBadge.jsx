@@ -6,10 +6,10 @@ import Icon from "./Icon";
 
 /* 인증 태그 — WA 인증처럼 «결과물이 받은 인정»을 보여준다.
    역할 배지(Badge, 옅은 배경 = 내가 맡은 분야)와 구분되게 테두리형 + 체크 아이콘으로 만든다 */
-function CertBadge({ children }) {
+function CertBadge({ children, icon = BadgeCheck }) {
   return (
     <Wrap size="caption" weight="medium">
-      <Icon component={BadgeCheck} size="xs" color="brand-primary" strokeWidth={2} />
+      <Icon component={icon} size="xs" color="brand-primary" strokeWidth={2} />
       {children}
     </Wrap>
   );

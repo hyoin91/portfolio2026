@@ -21,12 +21,16 @@ function byRecent(a, b) {
 export function sortProjects(list, sort) {
   /* sort()는 원본 배열을 바꿔 버리므로 복사본([...list])을 정렬한다 */
   const recent = [...list].sort(byRecent);
-  if (sort === "recent") return recent;
+  //if (sort === "recent") return recent;
+  /* 제안 시안은 어떤 정렬이든 실제 프로젝트 뒤로 */
+  const real =  recent.filter((project)=>!project.proposal);
+  const proposals = recent.filter((project)=> project.proposal);
+  if(sort === "recent") return [...real, ...proposals];
 
   /* 대표순 — featuredOrder 있는 것(작은 숫자부터) 먼저, 나머지는 최근순 그대로 뒤에 */
-  const featured = recent
+  const featured = real
     .filter((project) => project.featuredOrder != null)
     .sort((a, b) => a.featuredOrder - b.featuredOrder);
-  const rest = recent.filter((project) => project.featuredOrder == null);
-  return [...featured, ...rest];
+  const rest = real.filter((project) => project.featuredOrder == null);
+  return [...featured, ...rest, ...proposals];
 }

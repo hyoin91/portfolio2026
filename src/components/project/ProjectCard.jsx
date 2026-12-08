@@ -5,6 +5,7 @@ import { ArrowUpRight } from "lucide-react";
 import Text from "../ui/Text";
 import Badge from "../ui/Badge";
 import CertBadge from "../ui/CertBadge";
+import {Lightbulb} from "lucide-react";
 import Icon from "../ui/Icon";
 import { Column, Row, RowBetween, Wrap } from "../layout/Layout";
 import { ROLE_LABELS ,  getCertLabel} from "../../data/projects";
@@ -57,6 +58,8 @@ function ProjectCard({ project }) {
           })}
           {/* 인증 받은 프로젝트만 — 역할 배지 뒤에 테두리형 태그 */}
           {certLabel && <CertBadge>{certLabel}</CertBadge>}
+          {/*제안용 시안*/}
+          {project.proposal && <CertBadge icon={Lightbulb}>제안용 시안</CertBadge>}
         </Wrap>
 
         <Desc size="text">{project.description}</Desc>
