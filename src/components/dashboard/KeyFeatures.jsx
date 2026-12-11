@@ -5,13 +5,19 @@ import Icon from "../ui/Icon";
 import Section from "../common/Section";
 import { Column, Row } from "../layout/Layout";
 
-import { Bell, ChartLine, FolderTree, Share2, Sparkles } from "lucide-react";
+import { Bell, ChartLine, FolderTree, Share2, Sparkles, Ticket, CalendarDays, CloudSun, Link2, RefreshCw, Globe } from "lucide-react";
 
 const FEATURE_ICONS={
     alert:Bell,
     organize: FolderTree,
     chart: ChartLine,
     share: Share2,
+    coupon: Ticket,
+    calendar: CalendarDays,
+    weather: CloudSun,
+    link: Link2,
+    refresh: RefreshCw,
+    globe: Globe,
 };
 
 function  KeyFeatures ({features=[]}){

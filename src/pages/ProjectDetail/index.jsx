@@ -31,6 +31,7 @@ function ProjectDetail() {
 
   /* 예전에 추가된 프로젝트에는 새 필드가 없을 수 있으므로 전부 기본값을 깐다 */
   const features = project.features ?? [];
+  const inProgress = project.inProgress ?? [];
   const certLabel = getCertLabel(project);
 
   return (
@@ -140,9 +141,13 @@ function ProjectDetail() {
                   <FeatureText $gap={2}>
                
                 <Column $gap={1}>
-                  <Text as="h3" size="body" weight="semibold">
-                    {feature.title}
-                  </Text>
+                  {/* 아직 안 끝난 기능은 제목 옆에 진행 단계 배지(status) */}
+                  <ProgressHead>
+                    <Text as="h3" size="body" weight="semibold">
+                      {feature.title}
+                    </Text>
+                    {feature.status && <Badge>{feature.status}</Badge>}
+                  </ProgressHead>
                   {/* «뭔지» 한 줄 — 대부분은 여기까지만 읽는다 */}
                   {feature.summary && (
                     <Text size="text" color="text-secondary">{feature.summary}</Text>
@@ -165,6 +170,37 @@ function ProjectDetail() {
         </Section>
       )}
 
+      {/* 개선 중인 프로젝트만 — 주요 기능 카드와 같은 모양 + 오른쪽 위 진행 단계 배지 */}
+      {inProgress.length > 0 && (
+        <Section id="in-progress" title="현재 작업 중">
+          <FeatureGrid>
+            {inProgress.map((item) => (
+              <FeatureCard key={item.title} $gap={4}>
+                <FeatureText $gap={2}>
+                  <Column $gap={1}>
+                    <ProgressHead>
+                      <Text as="h3" size="body" weight="semibold">{item.title}</Text>
+                      {item.status && <Badge>{item.status}</Badge>}
+                    </ProgressHead>
+                    {item.summary && (
+                      <Text size="text" color="text-secondary">{item.summary}</Text>
+                    )}
+                  </Column>
+                  {item.points?.length > 0 && (
+                    <Points>
+                      {item.points.map((point) => (
+                        <li key={point}>
+                          <Text size="note" color="text-tertiary">{point}</Text>
+                        </li>
+                      ))}
+                    </Points>
+                  )}
+                </FeatureText>
+              </FeatureCard>
+            ))}
+          </FeatureGrid>
+        </Section>
+      )}
 
       {/* 디자인·퍼블리싱 프로젝트만 — 데이터가 없으면 아무것도 안 그린다 */}
       <Capabilities items={project.capabilities} />
@@ -313,6 +349,18 @@ const FeatureGrid = styled.div`
 
   ${media.maxSm} {
     grid-template-columns: 1fr;
+  }
+`;
+
+/* 제목(왼쪽) + 진행 단계 배지(오른쪽 위). 제목이 길면 배지는 줄어들지 않고 제목이 줄바꿈된다 */
+const ProgressHead = styled(Row)`
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--spacing-2);
+
+  /* 배지가 없을 땐 제목이 last-child가 되므로 «두 번째 칸»만 집는다 */
+  & > :nth-child(2) {
+    flex-shrink: 0;
   }
 `;
 
