@@ -185,6 +185,8 @@ const Page = styled(Column)`
 
 const TitleRow = styled(Row)`
       align-items: baseline;
+      flex-wrap: wrap;          /* 이름이 길면 요약이 다음 줄로 */
+      row-gap: var(--spacing-1);
       margin-top:1rem;
 `;
 
@@ -271,6 +273,12 @@ const FeatureCard = styled(Row)`
   border: 1px solid var(--color-border-default);
   border-radius: var(--border-radius-md);
   padding: var(--spacing-4);
+
+  /* 휴대폰: 이미지 45% 옆에 글을 두면 한 줄에 서너 글자 — 이미지 위 · 글 아래로 */
+  ${media.maxXs} {
+    flex-direction: column;
+    align-items: stretch;
+  }
 `;
 /* 세로로 긴 홍보 이미지에서 가운데 UI만 잘라 보여준다.
    위쪽 홍보 문구는 카드 제목과 겹치므로 잘려도 된다 (<img>판 background-size: cover) */
@@ -283,6 +291,12 @@ const FeatureImg = styled.img`
   object-position: center 75%;   /* 정사각형일 때 세 이미지의 강조 UI가 모두 들어오는 위치 */
   border-radius: var(--border-radius-sm);
   border: 1px solid var(--color-border-default);
+
+  ${media.maxXs} {
+    flex: none;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+  }
 `;
 
 /* 이미지 옆의 남은 폭을 전부 쓰고, 긴 글이 카드 밖으로 밀려나지 않게 */

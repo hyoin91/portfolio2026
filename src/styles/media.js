@@ -7,6 +7,7 @@
 // 컴포넌트에서는 항상 큰 값 -> 작은 값 순으로 적을 것.
 
 export const breakpoint = {
+  xs: "560px",
   sm: "860px",
   md: "1000px",
   lg: "1260px",
@@ -14,8 +15,9 @@ export const breakpoint = {
 };
 
 export const media = {
-  maxSm: `@media (max-width: ${breakpoint.sm})`, /* ~768  : 대시보드 1열 */
-  maxMd: `@media (max-width: ${breakpoint.md})`, /* ~1000 : 아직 미사용 */
+  maxXs: `@media (max-width: ${breakpoint.xs})`, /* ~560  : 휴대폰 — 나란히 놓던 것도 세로로 */
+  maxSm: `@media (max-width: ${breakpoint.sm})`, /* ~860  : 대시보드 1열 · 헤더 2줄 */
+  maxMd: `@media (max-width: ${breakpoint.md})`, /* ~1000 : Featured 세로 쌓기 등 */
   maxLg: `@media (max-width: ${breakpoint.lg})`, /* ~1260 : 대시보드 3열 -> 2열 */
   minXl: `@media (min-width: ${breakpoint.xl})`, /* 1440~ : 아직 미사용 */
 };

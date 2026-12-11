@@ -76,6 +76,12 @@ const Thumb = styled.img`
     height: 90px;
     border-radius: var(--border-radius-sm);   /* 56px 의 약 22% — 앱 아이콘 모서리 비율 */
     object-fit: contain;
+
+    /* 휴대폰: 90px이면 옆 설명이 한두 글자씩 끊긴다 */
+    ${media.maxXs}{
+        width: 56px;
+        height: 56px;
+    }
 `;
 const FeaturesDescWrap = styled.div`
     

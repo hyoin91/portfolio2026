@@ -2,6 +2,7 @@ import styled from "styled-components";
 import { Link } from "react-router-dom";
 import Text from "../ui/Text";
 import Badge from "../ui/Badge";
+import { media } from "../../styles/media";
 
 function ListRow({
    to,
@@ -30,9 +31,9 @@ function ListRow({
                 <Badge variant={badgeVariant}>
                     {badge}
                 </Badge>}
-            <Text size="text">
+            <Meta size="text">
                 {meta}
-            </Text>
+            </Meta>
         </ListRowWrap>
     );
 }
@@ -61,6 +62,13 @@ const ListRowWrap = styled(Link)`
     border-color: var(--component-link-listlink-border-hover);
     outline: none;
   }
+
+  /* 휴대폰: 한 줄에 다 넣으면 설명이 0폭이 되고 날짜가 밀려 나간다.
+     1줄 = 이름 · 배지 · 날짜 / 2줄 = 설명 */
+  ${media.maxXs} {
+    flex-wrap: wrap;
+    row-gap: var(--spacing-1);
+  }
 `;
 
 const Dot = styled.span`
@@ -87,6 +95,10 @@ const NameCell = styled.span`
   align-items: center;
   gap: var(--spacing-1);
   min-width: 0;
+
+  ${media.maxXs} {
+    flex: 1 1 0;   /* 고정폭 대신 남는 폭 전부 — 배지·날짜를 오른쪽 끝으로 민다 */
+  }
 `;
 
 const Name = styled(Text)`
@@ -102,5 +114,17 @@ const Desc = styled(Text)`
   min-width: 0;
   white-space: nowrap;
   overflow: hidden;
-   text-overflow: ellipsis;
+  text-overflow: ellipsis;
+
+  ${media.maxXs} {
+    order: 1;          /* 맨 뒤(두 번째 줄)로 */
+    flex-basis: 100%;
+    /* 로고 폭 + 간격만큼 들여서 이름 글자와 시작선을 맞춘다 */
+    padding-left: calc(var(--sizing-icon-sm) + var(--spacing-1));
+  }
+`;
+
+const Meta = styled(Text)`
+  flex: 0 0 auto;
+  white-space: nowrap;
 `;

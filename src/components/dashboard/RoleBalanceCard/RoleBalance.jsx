@@ -29,6 +29,9 @@ export default RoleBalance;
   ${media.maxSm}{
     width:280px;
   }
+  ${media.maxXs}{
+    width:100%;
+  }
 `;
 
 

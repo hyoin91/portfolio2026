@@ -34,4 +34,10 @@ const Wrapper = styled(RowBetween)`
   ${media.maxSm}{
     width:220px;
   }
+  /* 휴대폰: 가로로 퍼뜨리지 않고 오른쪽 끝에 모은다 */
+  ${media.maxXs}{
+    width: auto;
+    align-self: flex-end;
+    gap: var(--spacing-6);
+  }
 `;

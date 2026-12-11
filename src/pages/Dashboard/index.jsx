@@ -18,10 +18,10 @@ function Dashboard() {
   return (
   <Page>
     <Welcome/>
-    <RowBetween>
+    <Summary>
       <RoleBalance/>
       <Stats/>
-    </RowBetween>
+    </Summary>
      <DashboardGrid>
       <SideCol $gap={4}>
           <FeaturesProject grow />
@@ -51,8 +51,19 @@ export default Dashboard;
    flex-direction: column;
    gap: var(--spacing-4);
    min-height: 100%;
-  
+
  `;
+
+/* 역할 비율(왼쪽) + 숫자 통계(오른쪽).
+   휴대폰에선 위아래로 쌓되 순서를 뒤집어 숫자 통계가 위로 — column-reverse라 JSX 순서는 그대로 둔다 */
+const Summary = styled(RowBetween)`
+  ${media.maxXs} {
+    flex-direction: column-reverse;
+    align-items: stretch;
+    gap: var(--spacing-5);
+  }
+`;
+
 /* 1·2열: 박스는 사라지고 카드들이 DashboardGrid의 칸이 된다(전 구간).
    → 같은 행끼리 높이를 공유한다 (Profile↔Recently, Skills↔Latest)
    박스가 없으니 gap도 없다 — 카드 간격은 DashboardGrid의 gap이 만든다 */
@@ -69,6 +80,10 @@ const MainCol = styled.div`
        grid-template-columns: 1fr 1fr;
        gap: var(--spacing-4);
        align-items: start;`}
+  }
+  /* 휴대폰: 반씩 나누면 이름·제목이 겹치므로 한 줄에 하나씩 */
+  ${media.maxXs} {
+    grid-template-columns: 1fr;
   }
 `;
 

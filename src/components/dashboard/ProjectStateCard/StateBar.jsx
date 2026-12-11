@@ -35,7 +35,13 @@ export default StateBar;
 
 const Bar = styled(Column)`
   flex: 1 1 ${({ $percent }) => $percent}%;
-  min-width: 0;
+  /* 개수가 적은 역할(예: 2/30)도 라벨 글자 폭만큼은 확보 — 0이면 옆 라벨과 겹친다 */
+  min-width: max-content;
+
+  /* 라벨 오른쪽 여백 — 막대가 짧으면 "FrontDesign"처럼 옆 라벨과 붙는다 */
+  & > :first-child {
+    padding-right: var(--spacing-2);
+  }
 `;
 
 const Segment = styled(Row)`

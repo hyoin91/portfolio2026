@@ -1,5 +1,6 @@
 import styled from "styled-components";
 import { NavLink } from "react-router";
+import { media } from "../../styles/media";
 
 
 const navItems =[
@@ -37,12 +38,29 @@ const Wrapper = styled.aside`
   background: var(--component-sidebar-background);
   border-radius: var(--component-sidebar-radius);
   display: flex;
+
+  /* 헤더 2번째 줄로 내려가 가로를 꽉 채운다 */
+  ${media.maxSm} {
+    order: 1;
+    width: 100%;
+  }
 `;
 const StyledNavLink = styled(NavLink)`
   padding: var(--spacing-4) var(--spacing-8);
   border-radius: var(--component-sidebar-radius);
   color: var(--component-sidebar-text);
   font-size: var(--font-sizes-14);
+  white-space: nowrap;
+
+  ${media.maxMd} {
+    padding: var(--spacing-3) var(--spacing-6);
+  }
+  /* 4칸이 같은 폭으로 나눠 갖는다 */
+  ${media.maxSm} {
+    flex: 1;
+    text-align: center;
+    padding: var(--spacing-3) var(--spacing-2);
+  }
 
   &.active {
     background: var(--component-sidebar-active-background);

@@ -39,8 +39,14 @@ const Card = styled.div`
 const Photo = styled.img`
   width: 100%;
   height: 100%;
-  object-fit: cover;   
+  object-fit: cover;
   display: block;
+
+  /* 1열에서 가로를 꽉 채우면 정사각형 사진이 너무 길어진다 — 4:3으로 자르고 얼굴 쪽을 남긴다 */
+  ${media.maxXs} {
+    aspect-ratio: 4 / 3;
+    object-position: center 30%;
+  }
 `;
 
 /* 사진 아래쪽을 어둡게 → 흰 글자 가독성 확보 */
@@ -60,5 +66,10 @@ const Bottom = styled(RowBetween)`
   ${media.maxMd}{
       flex-direction: column;
       align-items: flex-start;
+  }
+  /* 휴대폰 1열에선 카드가 다시 넓어지므로 기간을 오른쪽으로 되돌린다 */
+  ${media.maxXs}{
+      flex-direction: row;
+      align-items: flex-end;
   }
 `;

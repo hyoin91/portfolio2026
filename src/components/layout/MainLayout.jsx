@@ -25,15 +25,17 @@ export default MainLayout;
 
 const Wrapper = styled.div`
   width: 100%;
+  max-width: 1680px;   /* 아주 넓은 모니터에서 카드가 끝없이 늘어나지 않게 */
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: var(--spacing-4) var(--spacing-6) var(--spacing-8);
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-3);   /* 헤더와 본문 사이 */
 
-    min-height: 100vh;
-    margin: 0 auto;
-   padding: var(--spacing-4) var(--spacing-6) var(--spacing-8);
-   display: flex;
-   flex-direction: column;
-   ${media.maxLg}{
-     width: 97%;
-   }
+  ${media.maxXs} {
+    padding: var(--spacing-3) var(--spacing-4) var(--spacing-6);
+  }
 `;
 
 const Content = styled.main`
