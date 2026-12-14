@@ -89,6 +89,9 @@
         "500": { "value": "#2F9E5E", "type": "color" },
         "900": { "value": "#16301F", "type": "color" }
       },
+      "yellow": {
+        "400": { "value": "#FED324", "type": "color" }
+      },
       "red": {
         "50": { "value": "#FDECEC", "type": "color" },
         "300": { "value": "#F08A8A", "type": "color" },
@@ -434,8 +437,8 @@
   },
   "role": {
     "frontend": { "value": "{color.sub.secondary}", "type": "color" },
-    "frontendBg": { "value": "{color.neutral.100}", "type": "color" },
-    "frontendText": { "value": "{color.sub.secondary}", "type": "color" },
+    "frontendBg": { "value": "{color.purple.25}", "type": "color" },
+    "frontendText": { "value": "{color.purple.700}", "type": "color" },
     "design": { "value": "{color.brand.primary}", "type": "color" },
     "designBg": { "value": "{color.blue.150}", "type": "color" },
     "designText": { "value": "{color.brand.onSubtle}", "type": "color" },
@@ -469,7 +472,11 @@
     "featurePanel": { "value": "linear-gradient(200deg, {color.gray.700} 0%, {color.neutral.900} 100%)", "type": "color" },
     "featureGlow": { "value": "{color.blue.200}", "type": "color" },
     "featureCard": { "value": "{color.gray.600}", "type": "color" },
-    "featureCardDark": { "value": "{color.neutral.800}", "type": "color" }
+    "featureCardDark": { "value": "{color.neutral.800}", "type": "color" },
+    "roleCardDesign": { "value": "{color.purple.10}", "type": "color" },
+    "roleCardPublishing": { "value": "{color.blue.50}", "type": "color" },
+    "roleCardFrontend": { "value": "{color.blue.100}", "type": "color" },
+    "highlight": { "value": "{color.purple.25}", "type": "color" }
   },
   "text": {
     "primary": { "value": "{color.neutral.900}", "type": "color" },
@@ -479,14 +486,17 @@
     "onFeature": { "value": "{color.neutral.0}", "type": "color" },
     "onFeatureMuted": { "value": "{color.neutral.0-60}", "type": "color" },
     "brand": { "value": "{color.brand.primaryActive}", "type": "color" },
-    "accent": { "value": "{color.accent.primary}", "type": "color" }
+    "accent": { "value": "{color.accent.primary}", "type": "color" },
+    "decorative": { "value": "{color.orchid.500}", "type": "color" }
   },
   "border": {
     "default": { "value": "{color.neutral.100}", "type": "color" },
     "strong": { "value": "{color.neutral.0}", "type": "color" },
     "focus": { "value": "{color.brand.primary}", "type": "color" },
     "accent": { "value": "{color.accent.soft}", "type": "color" },
-    "feature": { "value": "{color.glass.white42}", "type": "color" }
+    "feature": { "value": "{color.glass.white42}", "type": "color" },
+    "highlight": { "value": "{color.blue.300}", "type": "color" },
+    "recent": { "value": "{color.yellow.400}", "type": "color" }
   }
 }
   },
@@ -507,8 +517,8 @@
     },
     "role": {
       "frontend": { "value": "{color.sub.secondary}", "type": "color" },
-      "frontendBg": { "value": "{color.neutral.700}", "type": "color" },
-      "frontendText": { "value": "{color.sub.secondary}", "type": "color" },
+      "frontendBg": { "value": "{color.purple.800}", "type": "color" },
+      "frontendText": { "value": "{color.purple.200}", "type": "color" },
       "design": { "value": "{color.brand.primary}", "type": "color" },
       "designBg": { "value": "{color.blue.800}", "type": "color" },
       "designText": { "value": "{color.brand.onSubtle}", "type": "color" },
@@ -542,7 +552,11 @@
       "featurePanel": { "value": "linear-gradient(200deg, {color.neutral.700} 0%, {color.neutral.950} 100%)", "type": "color" },
       "featureGlow": { "value": "{color.blue.200}", "type": "color" },
       "featureCard": { "value": "{color.gray.600}", "type": "color" },
-      "featureCardDark": { "value": "{color.neutral.900}", "type": "color" }
+      "featureCardDark": { "value": "{color.neutral.900}", "type": "color" },
+      "roleCardDesign": { "value": "{color.purple.900}", "type": "color" },
+      "roleCardPublishing": { "value": "{color.blue.900}", "type": "color" },
+      "roleCardFrontend": { "value": "{color.blue.800}", "type": "color" },
+      "highlight": { "value": "{color.purple.800}", "type": "color" }
     },
     "text": {
       "primary": { "value": "{color.neutral.50}", "type": "color" },
@@ -552,14 +566,17 @@
       "onFeature": { "value": "{color.neutral.0}", "type": "color" },
       "onFeatureMuted": { "value": "{color.neutral.0-60}", "type": "color" },
       "brand": { "value": "{color.brand.primary}", "type": "color" },
-      "accent": { "value": "{color.accent.deep}", "type": "color" }
+      "accent": { "value": "{color.accent.deep}", "type": "color" },
+      "decorative": { "value": "{color.orchid.300}", "type": "color" }
     },
     "border": {
       "default": { "value": "{color.neutral.700}", "type": "color" },
       "strong": { "value": "{color.neutral.700}", "type": "color" },
       "focus": { "value": "{color.brand.primary}", "type": "color" },
       "accent": { "value": "{color.accent.primary}", "type": "color" },
-      "feature": { "value": "{color.glass.white42}", "type": "color" }
+      "feature": { "value": "{color.glass.white42}", "type": "color" },
+      "highlight": { "value": "{color.blue.700}", "type": "color" },
+      "recent": { "value": "{color.yellow.400}", "type": "color" }
     }
     }
   },

@@ -91,6 +91,9 @@ export const lightTheme = {
       "500": "var(--color-green-500)",
       "900": "var(--color-green-900)"
     },
+    "yellow": {
+      "400": "var(--color-yellow-400)"
+    },
     "red": {
       "50": "var(--color-red-50)",
       "300": "var(--color-red-300)",
@@ -152,7 +155,11 @@ export const lightTheme = {
       "featurePanel": "var(--color-surface-feature-panel)",
       "featureGlow": "var(--color-surface-feature-glow)",
       "featureCard": "var(--color-surface-feature-card)",
-      "featureCardDark": "var(--color-surface-feature-card-dark)"
+      "featureCardDark": "var(--color-surface-feature-card-dark)",
+      "roleCardDesign": "var(--color-surface-role-card-design)",
+      "roleCardPublishing": "var(--color-surface-role-card-publishing)",
+      "roleCardFrontend": "var(--color-surface-role-card-frontend)",
+      "highlight": "var(--color-surface-highlight)"
     },
     "text": {
       "primary": "var(--color-text-primary)",
@@ -162,14 +169,17 @@ export const lightTheme = {
       "onFeature": "var(--color-text-on-feature)",
       "onFeatureMuted": "var(--color-text-on-feature-muted)",
       "brand": "var(--color-text-brand)",
-      "accent": "var(--color-text-accent)"
+      "accent": "var(--color-text-accent)",
+      "decorative": "var(--color-text-decorative)"
     },
     "border": {
       "default": "var(--color-border-default)",
       "strong": "var(--color-border-strong)",
       "focus": "var(--color-border-focus)",
       "accent": "var(--color-border-accent)",
-      "feature": "var(--color-border-feature)"
+      "feature": "var(--color-border-feature)",
+      "highlight": "var(--color-border-highlight)",
+      "recent": "var(--color-border-recent)"
     }
   },
   "fontFamilies": {
@@ -520,6 +530,9 @@ export const darkTheme = {
       "500": "var(--color-green-500)",
       "900": "var(--color-green-900)"
     },
+    "yellow": {
+      "400": "var(--color-yellow-400)"
+    },
     "red": {
       "50": "var(--color-red-50)",
       "300": "var(--color-red-300)",
@@ -581,7 +594,11 @@ export const darkTheme = {
       "featurePanel": "var(--color-surface-feature-panel)",
       "featureGlow": "var(--color-surface-feature-glow)",
       "featureCard": "var(--color-surface-feature-card)",
-      "featureCardDark": "var(--color-surface-feature-card-dark)"
+      "featureCardDark": "var(--color-surface-feature-card-dark)",
+      "roleCardDesign": "var(--color-surface-role-card-design)",
+      "roleCardPublishing": "var(--color-surface-role-card-publishing)",
+      "roleCardFrontend": "var(--color-surface-role-card-frontend)",
+      "highlight": "var(--color-surface-highlight)"
     },
     "text": {
       "primary": "var(--color-text-primary)",
@@ -591,14 +608,17 @@ export const darkTheme = {
       "onFeature": "var(--color-text-on-feature)",
       "onFeatureMuted": "var(--color-text-on-feature-muted)",
       "brand": "var(--color-text-brand)",
-      "accent": "var(--color-text-accent)"
+      "accent": "var(--color-text-accent)",
+      "decorative": "var(--color-text-decorative)"
     },
     "border": {
       "default": "var(--color-border-default)",
       "strong": "var(--color-border-strong)",
       "focus": "var(--color-border-focus)",
       "accent": "var(--color-border-accent)",
-      "feature": "var(--color-border-feature)"
+      "feature": "var(--color-border-feature)",
+      "highlight": "var(--color-border-highlight)",
+      "recent": "var(--color-border-recent)"
     }
   },
   "fontFamilies": {
