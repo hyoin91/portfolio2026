@@ -8,13 +8,19 @@ import { Column, RowCenter } from "../components/layout/Layout";
 import { getRoleStats, getProject, ROLE_LABELS } from "../data/projects";
 import { media } from "../styles/media";
 
-import profileSrc from "../assets/images/Frame 2841.png";
-import waveHand from "../assets/images/noto_waving-hand.svg";
-import codeMark from "../assets/images/streamline-stickies-color_programming.svg";
-import illustDesign from "../assets/images/Group 569.png";
-import illustPublishing from "../assets/images/image 117.png";
-import illustFrontend from "../assets/images/image 113.png";
-import ctaIcon from "../assets/images/Group 577.png";
+/* About 전용 이미지는 images/about/ — 이름 앞부분이 쓰이는 섹션(hero·role·work·cta) */
+/* 원본은 profile/profile-photo3.png(306px, 머리 위 여백 없는 누끼) — 크기는 그대로 두고 WebP로만 바꿔 씀 */
+import profileSrc from "../assets/images/about/hero-photo.webp";
+import waveHand from "../assets/images/about/hero-wave.svg";
+import codeMark from "../assets/images/about/hero-code.svg";
+import illustDesign from "../assets/images/about/role-design.png";
+import illustPublishing from "../assets/images/about/role-publishing.png";
+import illustFrontend from "../assets/images/about/role-frontend.png";
+import ctaIcon from "../assets/images/about/cta-icon.png";
+import workUnderstand from "../assets/images/about/work-understand.png";
+import workBuild from "../assets/images/about/work-build.png";
+import workCollab from "../assets/images/about/work-collab.png";
+import workLearn from "../assets/images/about/work-learn.png";
 import figma from "../assets/images/skills/figma.svg";
 import photoshop from "../assets/images/skills/photoshop.svg";
 import illustrator from "../assets/images/skills/illustrator.svg";
@@ -101,6 +107,30 @@ const TIMELINE = [
   },
 ];
 
+/* 업무방식 — 카드 4장, 번호는 순서대로 자동으로 붙는다 */
+const WORK_WAYS = [
+  {
+    illust: workUnderstand,
+    title: "화면을 먼저 이해합니다",
+    desc: "디자인 의도와 사용자 흐름을 파악하고 화면 구조를 고민합니다.",
+  },
+  {
+    illust: workBuild,
+    title: "디자인을 화면으로 구현합니다",
+    desc: "디자인을 코드로 옮기고 다양한 환경에 맞게, 유지보수를 고려한 일관성 있는 뼈대를 완성합니다.",
+  },
+  {
+    illust: workCollab,
+    title: "함께 소통하며 완성합니다",
+    desc: "기획자, 개발자, 고객사와 의견을 나누며 프로젝트를 진행합니다.",
+  },
+  {
+    illust: workLearn,
+    title: "새로운 것을 시도하고 익힙니다",
+    desc: "새로운 기술과 도구를 익히고 직접 만들어보며 경험을 넓힙니다.",
+  },
+];
+
 /* 링크 배지 색 — 트러블슈팅 영역 태그처럼 역할 배지 색 3가지를 순서대로 돌려 쓴다 */
 const LINK_VARIANTS = ["frontend", "publishing", "design"];
 
@@ -136,6 +166,9 @@ function About() {
           </Intro>
         </Column>
 
+        {/* 사진 뒤 블러 2개 — 머리 왼쪽 보라(소개 글 형광펜과 같은 톤) + 몸 오른쪽 아래 파랑(제목 "화면 한 장" 파랑과 이어지는 톤, 카드 뒤까지 번짐) */}
+        <HeroBlur aria-hidden="true" $color="blue" $top="-10%" $right="180px" $size="420px" />
+        <HeroBlur aria-hidden="true" $color="blue" $top="35%" $right="-120px" $size="460px" $opacity={0.6} />
         <Photo src={profileSrc} alt="이효인 프로필 사진" />
       </Hero>
 
@@ -216,6 +249,29 @@ function About() {
         </CareerGrid>
       </Column>
 
+      {/* ── 업무방식 — 뒤에 흐릿한 색 덩어리(Blur)를 깔고 흰 카드 2×2 ── */}
+      <WorkWay>
+        {/* 장식용 배경 — 스크린리더가 읽지 않게 aria-hidden */}
+        <Blur aria-hidden="true" $color="sky" $top="-10%" $left="25%" $size="420px" />
+        <Blur aria-hidden="true" $color="purple" $top="55%" $left="-15%" $size="300px" $opacity={0.4} />
+        <Blur aria-hidden="true" $color="blue" $top="35%" $right="-17%" $size="400px" />
+
+        <Text as="h2" size="heading">업무방식</Text>
+        <WorkGrid>
+          {WORK_WAYS.map((way, index) => (
+            <WorkCard key={way.title}>
+              <WorkIllust src={way.illust} alt="" />
+              <Column $gap={1}>
+                <Text as="h3" size="body" weight="semibold">
+                  {String(index + 1).padStart(2, "0")}. {way.title}
+                </Text>
+                <Text size="text" color="text-secondary">{way.desc}</Text>
+              </Column>
+            </WorkCard>
+          ))}
+        </WorkGrid>
+      </WorkWay>
+
       {/* ── 마무리: 연락 유도 ── */}
       <Cta>
         <CtaText>
@@ -250,19 +306,29 @@ const Page = styled(Column)`
 /* ── 히어로 ── */
 
 /* 글(넓게) + 사진(고정폭). 좁은 화면에선 사진이 위로 */
+/* margin-right — Hero의 오른쪽 끝을 콘텐츠 여백 너머 브라우저 끝까지 늘린다.
+   100%(콘텐츠 폭) − 100vw(브라우저 폭) = 양쪽 여백 합의 음수 → 반으로 나누면 오른쪽 여백만큼.
+   그래서 사진(오른쪽 칸)이 브라우저 끝에 붙는다 */
+/* position + isolation — 블러(z-index: -1)가 페이지 배경 뒤로 숨지 않고 Hero 안 맨 아래 층에 깔리게.
+   Hero 전체는 RoleGrid(z-index: 1)보다 아래라, 블러도 사진도 카드를 가리지 않는다 */
 const Hero = styled.section`
+  position: relative;
+  isolation: isolate;
   display: grid;
   grid-template-columns: 1fr auto;
   align-items: center;
   gap: var(--spacing-12);
+  margin-right: calc((100% - 100vw) / 2);
   //padding: 0 var(--spacing-10);
 
   ${media.maxMd} {
     padding: 0;
   }
+  /* 한 줄로 쌓이는 화면에선 글도 같이 늘어나 버리므로 원래대로 */
   ${media.maxSm} {
     grid-template-columns: 1fr;
     gap: var(--spacing-8);
+    margin-right: 0;
   }
 `;
 
@@ -314,32 +380,49 @@ const Intro = styled(Text)`
 /* 형광펜 — 줄이 바뀌어도 줄마다 배경·둥근 모서리가 따로 붙는다(box-decoration-break) */
 const Highlight = styled.mark`
   display: inline;
-  padding: 2px var(--spacing-1);
+ // padding: 2px var(--spacing-1);
   /* 좌우 padding만큼 margin을 빼서 글자 간격은 그대로 ("구현"+"하는"이 띄어 보이지 않게) */
-  margin: 0 calc(var(--spacing-1) * -1);
-  border-radius: var(--border-radius-xs);
+  //margin: 0 calc(var(--spacing-1) * -1);
   background: var(--color-surface-highlight);
   color: inherit;
   -webkit-box-decoration-break: clone;
   box-decoration-break: clone;
 `;
 
+/* 흑백 사진이 아래 역할 카드 뒤로 살짝 숨는 구도.
+   absolute로 띄우지 않고 음수 margin-bottom으로 "내 자리를 실제보다 짧게 신고"한다 —
+   사진은 원래 크기로 그려지지만 Hero 높이 계산에선 아래쪽이 빠지므로, 다음 섹션(RoleGrid)이
+   사진 아래쪽 위로 올라와 겹친다. 사진이 문서 흐름 안에 남아 있어서 글이 길어져도 Hero가 같이 늘어난다.
+   -2배 = 섹션 사이 간격(spacing-20)만큼 내려오고, 그만큼 더 카드 뒤로 들어간다 */
 const Photo = styled.img`
-  width: 260px;
-  aspect-ratio: 260 / 295;
-  object-fit: cover;
-  border-radius: var(--border-radius-2xl);
-  box-shadow: var(--component-card-default-shadow);
+  width: 380px;
+  /* 오른쪽 팔 살짝 자르기 — 브라우저 끝(Hero 오른쪽 끝)보다 40px 더 밀어낸다.
+     밀려난 부분은 GlobalStyle의 #root { overflow-x: clip }이 브라우저 끝에서 잘라낸다.
+     숫자가 클수록 더 많이 잘린다 */
+  margin-right: -16px;
+  /* reset.css의 img { max-width: 100% } 해제 — 안 풀면 음수 마진만큼 칸이 좁아지고,
+     사진이 "칸 폭 100%"에 걸려 밀려나는 대신 그만큼 줄어든다 */
+  max-width: none;
+  margin-bottom: calc(var(--spacing-20) * -2);
+  //filter: grayscale(1);
 
+  /* 카드가 한 줄로 쌓이는 화면에선 겹치지 않게 원래대로 */
+  ${media.maxMd} {
+    margin-bottom: 0;
+  }
   ${media.maxSm} {
     order: -1;
     width: 200px;
+    margin-right: 0;
   }
 `;
 
 /* ── 역할 카드 ── */
 
+/* position: relative — 위에서 내려온 사진보다 카드가 위에 그려지게 (위치 지정 요소가 일반 요소보다 위 층) */
 const RoleGrid = styled.section`
+  position: relative;
+  z-index: 1;
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: var(--spacing-8);
@@ -502,9 +585,88 @@ const TagLink = styled(Link)`
   }
 `;
 
+/* ── 업무방식 ── */
+
+/* isolation: 이 안에서 새 쌓임 맥락을 만든다 → Blur의 z-index:-1이 페이지 배경 뒤로 사라지지 않고
+   이 섹션 배경 바로 위·카드 아래에 깔린다 */
+const WorkWay = styled.section`
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-6);
+  padding: var(--spacing-8) 0;
+`;
+
+/* 흐릿한 색 덩어리 — 원을 그리고 filter: blur로 번지게. $top/$left/$right는 섹션 기준 위치.
+   오른쪽에 붙일 땐 $right를 쓴다 — left로 밀면 상자가 화면 밖으로 나가 가로 스크롤이 생긴다
+   (번지는 blur 자체는 스크롤을 만들지 않고, 상자 크기만 따진다) */
+const Blur = styled.span`
+  position: absolute;
+  top: ${({ $top }) => $top};
+  ${({ $left }) => $left != null && `left: ${$left};`}
+  ${({ $right }) => $right != null && `right: ${$right};`}
+  z-index: -1;
+  width: ${({ $size }) => $size};
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--color-surface-blur-${({ $color }) => $color});
+  /* 덩어리마다 진하기를 따로 줄 수 있게 — 안 주면 0.7 */
+  opacity: ${({ $opacity }) => $opacity ?? 0.7};
+  filter: blur(80px);
+  pointer-events: none;
+
+  /* 좁은 화면에선 덩어리를 줄여 화면 밖으로 크게 넘치지 않게 */
+  ${media.maxSm} {
+    width: calc(${({ $size }) => $size} * 0.6);
+  }
+`;
+
+/* 히어로 블러 — 업무방식 Blur와 같은 부품. 한 줄로 쌓이는 화면에선 사진이 왼쪽으로 가서 위치가 안 맞으므로 숨김 */
+const HeroBlur = styled(Blur)`
+  ${media.maxSm} {
+    display: none;
+  }
+`;
+
+const WorkGrid = styled.ul`
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--spacing-4);
+
+  ${media.maxSm} {
+    grid-template-columns: 1fr;
+  }
+`;
+
+/* 그림(왼쪽) + 글. 흰 배경을 살짝 투명하게 해서 뒤 블러 색이 은은하게 비친다 */
+const WorkCard = styled.li`
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-5);
+  padding: var(--spacing-5) var(--spacing-6);
+  border-radius: var(--border-radius-md);
+  background: color-mix(in srgb, var(--color-surface-primary) 85%, transparent);
+  box-shadow: var(--component-card-default-shadow);
+
+  ${media.maxXs} {
+    align-items: flex-start;
+    padding: var(--spacing-4);
+  }
+`;
+
+/* 그림 — 원본 크기가 제각각이라 폭만 맞춘다 */
+const WorkIllust = styled.img`
+  flex: 0 0 auto;
+  width: 64px;
+  height: auto;
+`;
+
 /* ── 마무리 패널 ── */
 
+/* position: relative — 바로 위 업무방식 섹션(relative)의 블러가 이 패널을 덮지 않게 같은 층으로 올린다 */
 const Cta = styled.section`
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: space-between;

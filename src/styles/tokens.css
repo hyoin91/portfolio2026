@@ -194,6 +194,9 @@
   --color-surface-role-card-publishing: var(--color-blue-50);
   --color-surface-role-card-frontend: var(--color-blue-100);
   --color-surface-highlight: var(--color-purple-25);
+  --color-surface-blur-sky: var(--color-sky-100);
+  --color-surface-blur-purple: var(--color-purple-100);
+  --color-surface-blur-blue: var(--color-blue-200);
   --color-text-primary: var(--color-neutral-900);
   --color-text-secondary: var(--color-neutral-500);
   --color-text-tertiary: var(--color-neutral-400);
@@ -348,6 +351,9 @@
   --color-surface-role-card-publishing: var(--color-blue-900);
   --color-surface-role-card-frontend: var(--color-blue-800);
   --color-surface-highlight: var(--color-purple-800);
+  --color-surface-blur-sky: var(--color-blue-900);
+  --color-surface-blur-purple: var(--color-purple-900);
+  --color-surface-blur-blue: var(--color-blue-800);
   --color-text-primary: var(--color-neutral-50);
   --color-text-secondary: var(--color-neutral-300);
   --color-text-inverse: var(--color-neutral-900);

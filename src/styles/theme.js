@@ -159,7 +159,10 @@ export const lightTheme = {
       "roleCardDesign": "var(--color-surface-role-card-design)",
       "roleCardPublishing": "var(--color-surface-role-card-publishing)",
       "roleCardFrontend": "var(--color-surface-role-card-frontend)",
-      "highlight": "var(--color-surface-highlight)"
+      "highlight": "var(--color-surface-highlight)",
+      "blurSky": "var(--color-surface-blur-sky)",
+      "blurPurple": "var(--color-surface-blur-purple)",
+      "blurBlue": "var(--color-surface-blur-blue)"
     },
     "text": {
       "primary": "var(--color-text-primary)",
@@ -598,7 +601,10 @@ export const darkTheme = {
       "roleCardDesign": "var(--color-surface-role-card-design)",
       "roleCardPublishing": "var(--color-surface-role-card-publishing)",
       "roleCardFrontend": "var(--color-surface-role-card-frontend)",
-      "highlight": "var(--color-surface-highlight)"
+      "highlight": "var(--color-surface-highlight)",
+      "blurSky": "var(--color-surface-blur-sky)",
+      "blurPurple": "var(--color-surface-blur-purple)",
+      "blurBlue": "var(--color-surface-blur-blue)"
     },
     "text": {
       "primary": "var(--color-text-primary)",

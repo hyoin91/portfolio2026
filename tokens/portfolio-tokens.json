@@ -476,7 +476,10 @@
     "roleCardDesign": { "value": "{color.purple.10}", "type": "color" },
     "roleCardPublishing": { "value": "{color.blue.50}", "type": "color" },
     "roleCardFrontend": { "value": "{color.blue.100}", "type": "color" },
-    "highlight": { "value": "{color.purple.25}", "type": "color" }
+    "highlight": { "value": "{color.purple.25}", "type": "color" },
+    "blurSky": { "value": "{color.sky.100}", "type": "color" },
+    "blurPurple": { "value": "{color.purple.100}", "type": "color" },
+    "blurBlue": { "value": "{color.blue.200}", "type": "color" }
   },
   "text": {
     "primary": { "value": "{color.neutral.900}", "type": "color" },
@@ -556,7 +559,10 @@
       "roleCardDesign": { "value": "{color.purple.900}", "type": "color" },
       "roleCardPublishing": { "value": "{color.blue.900}", "type": "color" },
       "roleCardFrontend": { "value": "{color.blue.800}", "type": "color" },
-      "highlight": { "value": "{color.purple.800}", "type": "color" }
+      "highlight": { "value": "{color.purple.800}", "type": "color" },
+      "blurSky": { "value": "{color.blue.900}", "type": "color" },
+      "blurPurple": { "value": "{color.purple.900}", "type": "color" },
+      "blurBlue": { "value": "{color.blue.800}", "type": "color" }
     },
     "text": {
       "primary": { "value": "{color.neutral.50}", "type": "color" },
